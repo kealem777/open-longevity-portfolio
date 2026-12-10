@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI × Наука — Портфолио визуализации научных данных | Для Open Longevity</title>
+  <meta name="description" content="Портфолио AI-креатора и методиста: превращаем научные данные, статьи и биологические базы в точные, наглядные и фактчекнутые визуальные проекты." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-text">AI × Наука <span class="brand-muted">/ Портфолио</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Навигация по разделам">
+        <a href="#case-01">Кейс 01: Данные</a>
+        <a href="#case-02">Инфографика</a>
+        <a href="#case-03">Презентация</a>
+        <a href="#case-04">Видео</a>
+        <a href="#methodology">Методология</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="pill pill-emerald">Спецпроект под задачи Open Longevity</span>
+          <span class="pill pill-mono">Данные · ИИ · Фактчекинг · Методика</span>
+        </div>
+        <h1>Превращаю сложные научные данные в точные визуальные истории</h1>
+        <p class="hero-lead">
+          Здесь собраны практические кейсы на стыке науки о долголетии, анализа первоисточников и AI-пайплайнов.
+          Ключевой принцип — <strong>повторяемый рабочий процесс с обязательным фактчекингом</strong>: ИИ ускоряет разбор и продакшн, но цифры и биологический смысл проверяются кодом и статьёй.
+        </p>
+
+        <div class="stack-bar" aria-label="Рабочий стек инструментов">
+          <span class="stack-label">Рабочий стек:</span>
+          <div class="stack-pills">
+            <span class="stack-pill">ChatGPT</span>
+            <span class="stack-pill">Claude</span>
+            <span class="stack-pill">Midjourney</span>
+            <span class="stack-pill">Nano Banana</span>
+            <span class="stack-pill">Kling AI</span>
+            <span class="stack-pill">ElevenLabs</span>
+            <span class="stack-pill">JS / SVG / Python</span>
+            <span class="stack-pill stack-pill-accent">Фактчекинг по DOI</span>
+          </div>
+        </div>
+
+        <div class="roadmap-grid" aria-label="Дорожная карта 4 форматов">
+          <a href="#case-01" class="roadmap-card roadmap-card-active">
+            <div class="roadmap-top">
+              <span class="roadmap-num">01</span>
+              <span class="status-badge status-ready">Готово · Интерактив</span>
+            </div>
+            <h2>Данные → Интерактивный график</h2>
+            <p>Живой срез базы Open Genes (2 405 генов): разделение корреляции и причинности + аудит ошибок ИИ.</p>
+          </a>
+
+          <a href="#case-02" class="roadmap-card">
+            <div class="roadmap-top">
+              <span class="roadmap-num">02</span>
+              <span class="status-badge status-next">Следующий этап</span>
+            </div>
+            <h2>Статья → Научная инфографика</h2>
+            <p>Разбор клеточного механизма старения: AI-иллюстрация + чистая векторная вёрстка подписей без галлюцинаций.</p>
+          </a>
+
+          <a href="#case-03" class="roadmap-card">
+            <div class="roadmap-top">
+              <span class="roadmap-num">03</span>
+              <span class="status-badge status-next">Следующий этап</span>
+            </div>
+            <h2>Исследование → Презентация</h2>
+            <p>Сжатие плотной научной публикации в 8–10 слайдовый питч-дек с интерактивным просмотром и PDF.</p>
+          </a>
+
+          <a href="#case-04" class="roadmap-card">
+            <div class="roadmap-top">
+              <span class="roadmap-num">04</span>
+              <span class="status-badge status-next">Следующий этап</span>
+            </div>
+            <h2>Наука → Короткое видео</h2>
+            <p>Сценарий, раскадровка, моушн-графика и генеративный визуал в духе Electrobiopunk для соцсетей и фандрайзинга.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE 01 -->
+    <section id="case-01" class="case-section">
+      <div class="container">
+        <div class="case-header">
+          <div class="case-title-wrap">
+            <div class="case-kicker">
+              <span class="pill pill-emerald">Кейс 01 · Работа с данными</span>
+              <span class="pill pill-cyan">100% реальные данные</span>
+            </div>
+            <h2>2 405 генов старения ≠ 2 405 мишеней для продления жизни</h2>
+            <p class="case-subtitle">
+              Разбор открытой базы <strong>Open Genes</strong> (проект Open Longevity): как превратить сырой JSON из 2 405 записей в честную визуализацию уровня доказательности и не попасть в ловушки ИИ-интерпретации.
+            </p>
+          </div>
+          <aside class="meta-card" aria-label="Метаданные источника">
+            <div class="meta-row">
+              <span class="meta-key">Источник</span>
+              <a class="meta-val meta-link" href="https://open-genes.com/" target="_blank" rel="noopener noreferrer">Open Genes API (open-genes.com)</a>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Публикация</span>
+              <span class="meta-val mono" id="meta-citation">Rafikova et al., NAR 2024</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Срез данных</span>
+              <span class="meta-val mono" id="meta-fetched-at">Загрузка...</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Выборка</span>
+              <span class="meta-val mono" id="meta-total-genes">—</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- BEFORE / AFTER -->
+        <div class="before-after-grid">
+          <div class="panel panel-before">
+            <div class="panel-header">
+              <span class="badge-tag badge-muted">Было · Сырой ответ API</span>
+              <span class="mono panel-meta" id="raw-gene-label">SIRT6 (JSON)</span>
+            </div>
+            <p class="panel-desc">
+              В исходном виде база представляет собой ~10 МБ вложенного JSON с 12 пересекающимися критериями <code class="inline-code">commentCause</code>.
+              Если загрузить такую таблицу в LLM без строгого скрипта, модель путает возрастную корреляцию с прямым продлением жизни.
+            </p>
+            <pre class="code-preview" id="raw-json-preview" aria-label="Пример сырого JSON из Open Genes">Загрузка примера JSON...</pre>
+          </div>
+
+          <div class="panel panel-after">
+            <div class="panel-header">
+              <span class="badge-tag badge-emerald">Стало · Проверенная воронка доказательности</span>
+              <span class="mono panel-meta">N = 2 405</span>
+            </div>
+            <p class="panel-desc">
+              Детерминированный разбор показывает реальную структуру базы: больше двух третей генов имеют лишь наблюдательную корреляцию с возрастом у человека, и только 3,2% доказали продление жизни у млекопитающих.
+            </p>
+            <div class="kpi-grid" id="kpi-grid">
+              <article class="kpi-card">
+                <div class="kpi-label">Всего генов в базе</div>
+                <div class="kpi-value mono" id="kpi-total">—</div>
+                <div class="kpi-note">Полный срез Open Genes</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Только возрастная корреляция</div>
+                <div class="kpi-value mono kpi-slate" id="kpi-only9">—</div>
+                <div class="kpi-note" id="kpi-only9-pct">Единственный критерий #9 (человек)</div>
+              </article>
+              <article class="kpi-card">
+                <div class="kpi-label">Мультикритериальные гены</div>
+                <div class="kpi-value mono kpi-cyan" id="kpi-multi">—</div>
+                <div class="kpi-note" id="kpi-multi-pct">≥ 2 независимых критериев</div>
+              </article>
+              <article class="kpi-card kpi-card-highlight">
+                <div class="kpi-label">Продлевают жизнь млекопитающих</div>
+                <div class="kpi-value mono kpi-emerald" id="kpi-mammal">—</div>
+                <div class="kpi-note" id="kpi-mammal-pct">Строго по критерию #6</div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHART 1: 12 CRITERIA -->
+        <section class="panel chart-panel" aria-labelledby="chart1-title">
+          <div class="chart-header">
+            <div>
+              <h3 id="chart1-title">График 1. Структура доказательности: все 12 критериев Open Genes</h3>
+              <p class="chart-caption">
+                Один ген может одновременно соответствовать нескольким критериям (например, у 430 генов их ≥2), поэтому сумма долей превышает 100%. Наведите на полосу для деталей.
+              </p>
+            </div>
+            <div class="filter-pills" role="group" aria-label="Фильтр критериев по уровню доказательности">
+              <button type="button" class="filter-btn is-active" data-tier="all">Все 12 критериев</button>
+              <button type="button" class="filter-btn" data-tier="causation">Прямое вмешательство и защита</button>
+              <button type="button" class="filter-btn" data-tier="association">Ассоциация и регуляция</button>
+              <button type="button" class="filter-btn" data-tier="observation">Корреляция и ухудшение</button>
+            </div>
+          </div>
+
+          <div class="legend-row" aria-label="Легенда уровней доказательности">
+            <span class="legend-item"><span class="swatch swatch-emerald"></span>Прямое вмешательство / защита (#6, #5, #13)</span>
+            <span class="legend-item"><span class="swatch swatch-cyan"></span>Генетическая ассоциация / регуляция (#2, #10, #4)</span>
+            <span class="legend-item"><span class="swatch swatch-slate"></span>Наблюдательная корреляция / ухудшение (#9, #8, #17, #15, #16, #11)</span>
+          </div>
+
+          <div class="svg-stage" id="chart-criteria-wrap">
+            <div class="chart-tooltip" id="chart-criteria-tooltip" role="status" hidden></div>
+          </div>
+        </section>
+
+        <!-- CHART 2: MECHANISMS COMPARISON -->
+        <section class="panel chart-panel" aria-labelledby="chart2-title">
+          <div class="chart-header">
+            <div>
+              <h3 id="chart2-title">График 2. Как меняется профиль механизмов старения при переходе к «золотому ядру»</h3>
+              <p class="chart-caption" id="chart2-insight">
+                Сравните распределение механизмов старения (Hallmarks) по всей базе (2 405 генов) и среди 78 генов, реально продлевающих жизнь млекопитающим.
+              </p>
+            </div>
+            <div class="toggle-group" role="group" aria-label="Переключатель выборки механизмов">
+              <button type="button" class="toggle-btn is-active" data-scope="all">Все 2 405 генов</button>
+              <button type="button" class="toggle-btn" data-scope="mammalian">Только 78 генов (млекопитающие)</button>
+            </div>
+          </div>
+
+          <div class="insight-banner" id="mechanisms-callout">
+            <strong>Что видно на данных:</strong> по всей базе доминируют «транскрипционные изменения» (18,5%) — эффект массовых транскриптомных исследований. Но при отборе 78 генов с продлением жизни млекопитающих путь <span class="mono">INS/IGF-1</span> поднимается с 11-го места сразу на <strong>2-е место (19,2%)</strong>, а доля стерильного воспаления и нестабильности ядерной ДНК резко растёт.
+          </div>
+
+          <div class="svg-stage" id="chart-mechanisms-wrap">
+            <div class="chart-tooltip" id="chart-mechanisms-tooltip" role="status" hidden></div>
+          </div>
+        </section>
+
+        <!-- EXPLORER: 78 GENES -->
+        <section class="panel explorer-panel" aria-labelledby="explorer-title">
+          <div class="explorer-header">
+            <div>
+              <h3 id="explorer-title">Интерактивный навигатор: 78 генов продления жизни млекопитающих (критерий #6)</h3>
+              <p class="chart-caption">
+                Полный проверенный список генов из Open Genes, изменение активности которых увеличило продолжительность жизни млекопитающих. Каждый символ ведёт на карточку гена в первоисточнике.
+              </p>
+            </div>
+            <div class="explorer-counter mono" id="explorer-counter">Показано 12 из 78</div>
+          </div>
+
+          <div class="explorer-controls">
+            <label class="control-field">
+              <span class="control-label">Поиск по символу или названию</span>
+              <input type="search" id="gene-search" placeholder="Например: SIRT6, IGF1R, TP53, sirtuin..." autocomplete="off" />
+            </label>
+            <label class="control-field">
+              <span class="control-label">Механизм старения</span>
+              <select id="gene-mechanism-filter">
+                <option value="all">Все механизмы</option>
+              </select>
+            </label>
+            <label class="control-field">
+              <span class="control-label">Сортировка</span>
+              <select id="gene-sort">
+                <option value="criteria">По числу критериев</option>
+                <option value="mechanisms">По числу механизмов</option>
+                <option value="symbol">По алфавиту (A–Z)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-scroll">
+            <table class="gene-table">
+              <thead>
+                <tr>
+                  <th>Ген</th>
+                  <th>Критерии</th>
+                  <th>Механизмы старения</th>
+                  <th>Связь с болезнями</th>
+                  <th>Источник</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body">
+                <tr>
+                  <td colspan="5" class="table-empty">Загрузка таблицы генов...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="explorer-footer">
+            <button type="button" class="btn-secondary" id="toggle-show-all">Показать все 78 генов</button>
+          </div>
+        </section>
+
+        <!-- WORKFLOW & FACT-CHECKING -->
+        <section class="workflow-section" aria-labelledby="workflow-title">
+          <div class="section-intro">
+            <span class="pill pill-amber">Методология и защита от галлюцинаций</span>
+            <h3 id="workflow-title">Повторяемый Workflow &amp; Фактчекинг этого кейса</h3>
+            <p>
+              Вакансия Open Longevity акцентирует две ключевые компетенции: построение воспроизводимого процесса (а не разовой удачной картинки) и умение ловить искажения смысла. Ниже — реальный аудит этого кейса.
+            </p>
+          </div>
+
+          <div class="pipeline-grid" aria-label="5 этапов повторяемого процесса">
+            <article class="pipeline-step">
+              <span class="step-num mono">01</span>
+              <h4>Первоисточник + DOI</h4>
+              <p>Фиксируем публичный API и статью Rafikova et al. (NAR 2024), чтобы любое число можно было перепроверить.</p>
+            </article>
+            <article class="pipeline-step">
+              <span class="step-num mono">02</span>
+              <h4>Расчёт кодом</h4>
+              <p>Скрипт на Node.js вычисляет все агрегаты и проценты без участия языковой модели в арифметике.</p>
+            </article>
+            <article class="pipeline-step">
+              <span class="step-num mono">03</span>
+              <h4>AI-нарратив</h4>
+              <p>Claude / ChatGPT помогают сформулировать научную гипотезу для неспециалистов и структуру подачи.</p>
+            </article>
+            <article class="pipeline-step">
+              <span class="step-num mono">04</span>
+              <h4>Чистая визуализация</h4>
+              <p>Интерактивный SVG рендерит точные длины баров и подписи прямо из JSON — ноль искажений шрифтов и шкал.</p>
+            </article>
+            <article class="pipeline-step">
+              <span class="step-num mono">05</span>
+              <h4>Аудит ошибок</h4>
+              <p>Автоматические ассерты + ручная сверка крайних случаев перед публикацией.</p>
+            </article>
+          </div>
+
+          <h4 class="errors-heading">3 реальные ошибки ИИ, пойманные при работе с Open Genes</h4>
+          <div class="errors-grid">
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №1 · Научный смысл</div>
+              <h5>Подмена корреляции причинностью</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Наивный промпт к ИИ</span>
+                  <p>«В базе Open Genes собрано 2 405 генов, влияющих на продолжительность жизни — вот топ мишеней для терапии».</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">После фактчекинга</span>
+                  <p><strong>1 710 генов (71,1%)</strong> имеют только возрастные изменения экспрессии у человека (критерий #9). Продление жизни млекопитающих доказано лишь для <strong>78 генов (3,2%)</strong>.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №2 · Фильтрация текста</div>
+              <h5>Баг подстроки «млекопитающих»</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Наивный скрипт от ИИ</span>
+                  <p>Фильтр по тексту <code class="inline-code">includes("млекопитающих")</code> ошибочно захватывает критерий «...увеличивает жизнь <strong>не млекопитающих</strong>», удваивая выборку до 166 генов.</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">После фактчекинга</span>
+                  <p>Строгая фильтрация по точному ключу справочника <code class="inline-code">commentCause["6"]</code> выделяет ровно <strong>78</strong> целевых генов млекопитающих.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №3 · Визуальная грамотность</div>
+              <h5>Ложная круговая диаграмма</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Ошибка графика</span>
+                  <p>Попытка сложить 12 критериев в Pie Chart при том, что <strong>430 генов</strong> имеют ≥2 критериев — сумма долей превышает 100%, диаграмма вводит в заблуждение.</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">После фактчекинга</span>
+                  <p>Выбраны ранжированные горизонтальные бары с общей базой нормирования <code class="inline-code">N = 2 405</code> и явной сноской о перекрытии критериев.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <details class="repro-details">
+            <summary>Воспроизводимость: как пересчитать срез данных из живого API</summary>
+            <div class="repro-body">
+              <p>Скрипт <code class="inline-code">scripts/fetch-open-genes.mjs</code> скачивает актуальный JSON с <code class="inline-code">https://open-genes.com/api/gene?lang=ru</code>, проверяет наличие всех 12 критериев и отсутствие <code class="inline-code">NaN</code>, после чего обновляет <code class="inline-code">data/open-genes-summary.json</code> и <code class="inline-code">data/open-genes-summary.js</code>.</p>
+              <pre class="code-preview">node scripts/fetch-open-genes.mjs</pre>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <!-- UPCOMING FORMATS & COURSE METHODOLOGY -->
+    <section class="upcoming-section">
+      <div class="container">
+        <div class="section-intro">
+          <span class="pill pill-cyan">Полный охват форматов вакансии</span>
+          <h2>Следующие кейсы и структура курса</h2>
+          <p>
+            Чтобы закрыть все требования программы (графики, иллюстрации, презентации, видео в духе Electrobiopunk), в следующих итерациях в это портфолио добавляются ещё 3 сквозных кейса и методический модуль.
+          </p>
+        </div>
+
+        <div class="upcoming-grid">
+          <article id="case-02" class="upcoming-card">
+            <div class="upcoming-top">
+              <span class="mono">Кейс 02 · Инфографика</span>
+              <span class="status-badge status-next">В планах</span>
+            </div>
+            <h3>AI-иллюстрация + векторная научная схема</h3>
+            <p>Генерация биологических визуалов (Midjourney / Nano Banana) с выносом всех подписей, цифр и ссылок в чистую вёрстку, чтобы избежать искажённого текста и выдуманных органелл.</p>
+          </article>
+
+          <article id="case-03" class="upcoming-card">
+            <div class="upcoming-top">
+              <span class="mono">Кейс 03 · Презентация</span>
+              <span class="status-badge status-next">В планах</span>
+            </div>
+            <h3>Разбор научной статьи в питч-дек (8–10 слайдов)</h3>
+            <p>Превращение плотного исследования (например, ITP: рапамицин, акарбоза, 17α-эстрадиол и половой диморфизм) в презентацию для инвесторов и широкой аудитории.</p>
+          </article>
+
+          <article id="case-04" class="upcoming-card">
+            <div class="upcoming-top">
+              <span class="mono">Кейс 04 · Видео (Electrobiopunk)</span>
+              <span class="status-badge status-next">В планах</span>
+            </div>
+            <h3>Короткий ролик 30–45 сек: наука для Reels/Shorts</h3>
+            <p>От научной статьи к хуку, сценарию, раскадровке в Kling AI, озвучке ElevenLabs, моушн-графике и субтитрам — с проверкой каждого тезиса по первоисточнику.</p>
+          </article>
+        </div>
+
+        <section id="methodology" class="course-teaser">
+          <div class="course-teaser-head">
+            <span class="pill pill-emerald">Для методической части вакансии</span>
+            <h3>Концепт 3-недельного курса для учёных и медиа-креаторов</h3>
+            <p>Пример того, как я структурирую обучение от понимания статьи до готового проекта в портфолио выпускника.</p>
+          </div>
+          <div class="weeks-grid">
+            <article class="week-card">
+              <span class="week-label mono">Неделя 1</span>
+              <h4>Данные, смысл и фактчекинг</h4>
+              <p>Разбор статьи, отделение корреляции от причинности, базовый анализ данных через ИИ с проверкой кодом и создание точных графиков.</p>
+            </article>
+            <article class="week-card">
+              <span class="week-label mono">Неделя 2</span>
+              <h4>Инфографика и презентации</h4>
+              <p>Визуальный сторителлинг, гибридный пайплайн (AI-арт + чистая типографика), сборка убедительной научной презентации или питч-дека.</p>
+            </article>
+            <article class="week-card">
+              <span class="week-label mono">Неделя 3</span>
+              <h4>Видео-сторителлинг и защита</h4>
+              <p>Сценарий и хуки, генерация сцен и озвучки, сборка динамичного 30–45 сек ролика в духе Electrobiopunk и защита итогового кейса по чек-листу качества.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Данные Кейса 01 получены из открытой базы <a href="https://open-genes.com/" target="_blank" rel="noopener noreferrer">Open Genes</a>
+        (<span class="mono">Rafikova et al., Nucleic Acids Research, 2024; doi:10.1093/nar/gkad712</span>, лицензия MPL-2.0).
+      </p>
+      <p class="footer-note">Статический сайт с относительными путями — совместим с GitHub Pages и локальным просмотром.</p>
+    </div>
+  </footer>
+
+  <script src="./data/open-genes-summary.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

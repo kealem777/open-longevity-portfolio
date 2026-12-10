@@ -1,0 +1,21 @@
+# Secrets & Private Notes
+.env
+.env.*
+*.key
+*.pem
+docs/private/
+
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+
+# Raw Large API Dumps (keep only compact derived snapshots in data/)
+data/raw/
+*.raw.json
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
