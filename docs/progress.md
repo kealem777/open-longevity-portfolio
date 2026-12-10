@@ -17,4 +17,5 @@
 - [ ] Кейс 04: Короткое научное видео в стиле Electrobiopunk
 
 ## Этап 4: Публикация
-- [ ] Авторизация `gh auth login`, создание репозитория на GitHub и включение GitHub Pages
+- [x] Создать публичный репозиторий на GitHub: https://github.com/kealem777/open-longevity-portfolio
+- [x] Включить GitHub Pages (`main`, `/`): https://kealem777.github.io/open-longevity-portfolio/
