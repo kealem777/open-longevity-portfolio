@@ -1067,54 +1067,55 @@
     goToSlide(0);
   }
 
-  // Case 04: Real 3-Clip 1080p Video Playlist (Google Flow / Veo 3)
-  const CASE4_SCENES = [
+  // Case 04: Mastered 45s 16:9 (1920x1080) Video Player & 3 Chapters
+  const CASE4_CHAPTERS = [
     {
       id: 0,
       num: '01',
-      timeLabel: 'Клип 1 / 3 · Хук',
+      timeLabel: '00:00 – 00:15',
+      startSec: 0,
+      endSec: 14.48,
       title: 'Царапины на диске ДНК: резервная копия молодости',
       shortSub: 'Гипотеза эпигенетического шума старения',
-      hudBadge: 'Nature · 2020 · Клип 1/3',
+      hudBadge: 'Nature · 2020 · Глава 1/3',
       subtitle: 'Старение — не поломка самой ДНК, а царапины эпигенетического шума. Осталась ли у клетки резервная копия молодости?',
-      videoSrc: './assets/video-01-hook.mp4',
-      posterSrc: './assets/reel-01-hook.jpg',
       voiceover: 'Что если старение — это не поломка самой ДНК, а просто царапины эпигенетического шума поверх диска? Учёные из Гарварда проверили дерзкую гипотезу: сохранилась ли внутри старых клеток резервная копия молодости?',
-      klingPrompt: 'Frames to Video (9:16) по reel-01-hook.jpg: плавный макро-пролёт вдоль прозрачной голубой и белой двойной спирали ДНК, пульсация золотистых эпигенетических меток + уверенная русская озвучка.',
+      klingPrompt: 'Google Flow (16:9) + FFmpeg аудио-мастеринг (highpass 85 Hz, adeclip, EQ голоса, loudnorm -16 LUFS / -2 dBTP без хрипа).',
       factcheck: 'Информационная теория старения: последовательность ДНК в старых нейронах во многом сохранна, но сбивается паттерн метилирования и чтения генов (Lu et al., Nature, 2020).',
     },
     {
       id: 1,
       num: '02',
-      timeLabel: 'Клип 2 / 3 · Прорыв',
+      timeLabel: '00:15 – 00:30',
+      startSec: 14.48,
+      endSec: 28.96,
       title: '3 фактора OSK без c-Myc и восстановление зрения',
       shortSub: 'Oct4, Sox2, Klf4 → рост зрительного нерва',
-      hudBadge: 'OSK без c-Myc · Клип 2/3',
+      hudBadge: 'OSK без c-Myc · Глава 2/3',
       subtitle: 'Учёные взяли 3 фактора Яманаки (Oct4, Sox2, Klf4) без онкогена c-Myc: возрастные метки откатились, и зрение мышей вернулось.',
-      videoSrc: './assets/video-02-osk.mp4',
-      posterSrc: './assets/reel-02-osk.jpg',
       voiceover: 'Они ввели в сетчатку мышей три фактора Яманаки — Oct4, Sox2 и Klf4, специально убрав опасный онкоген c-Myc. Клетки откатили возрастные метки без опухолей: повреждённый зрительный нерв пророс заново, и зрение вернулось.',
-      klingPrompt: 'Frames to Video (9:16) по reel-02-osk.jpg: три кристальных белковых комплекса стыкуются с хроматином и расплетают его с золотистыми искрами, переход к регенерирующим аксонам + диктор RU.',
+      klingPrompt: 'Плавный кроссфейд (xfade 0.45s + acrossfade): кристальные белковые комплексы стыкуются с хроматином и расплетают его с золотистыми искрами.',
       factcheck: 'Ключевое отличие безопасности: исключение c-Myc предотвратило образование тератом и потерю идентичности нейронов сетчатки у мышей (doi:10.1038/s41586-020-2975-4).',
     },
     {
       id: 2,
       num: '03',
-      timeLabel: 'Клип 3 / 3 · Фактчек',
-      title: 'Ферменты TET1/TET2 и граница «мыши ≠ люди»',
-      shortSub: 'Честные научные рамки без кликбейта',
-      hudBadge: 'TET1/TET2 · Клип 3/3',
-      subtitle: 'Без ферментов TET1 и TET2 откат не работает. Фактчек: пока доказано лишь на мышах — но дверь в эпигенетику открыта.',
-      videoSrc: './assets/video-03-factcheck.mp4',
-      posterSrc: './assets/reel-04-lab.jpg',
+      timeLabel: '00:30 – 00:45',
+      startSec: 28.96,
+      endSec: 45.0,
+      title: 'Ферменты TET1/TET2 и плавный финал (мыши ≠ люди)',
+      shortSub: 'Честный фактчек + slow-mo аутро до 45с',
+      hudBadge: 'TET1/TET2 · Глава 3/3',
+      subtitle: 'Без TET1 и TET2 откат не работает. Фактчек: пока доказано лишь на мышах — но дверь в эпигенетическую медицину открыта.',
       voiceover: 'Главный секрет сработал только при участии ферментов TET1 и TET2, которые буквально стирают возрастной шум. Важный фактчек: пока это доказано лишь на мышах — но дверь в эпигенетическую медицину уже открыта.',
-      klingPrompt: 'Frames to Video (9:16) по reel-04-lab.jpg: медленный наезд камеры на стеклянную микрофлюидную камеру с парящими жемчужными сфероидами в чистом белом и голубом свете + диктор RU.',
+      klingPrompt: 'Плавное замедление микрофлюидной камеры (slow-mo аутро 35–45с) + мягкое затухание звука (-0.55s) и уход кадра в темноту (fade 2.2s).',
       factcheck: 'Обязательное условие результата: нокдаун деметилаз TET1 или TET2 полностью блокировал омоложение метилома и рост аксонов. Клинические испытания на людях — следующий шаг.',
     },
   ];
 
   function initCase4ReelPlayer() {
     const video = document.getElementById('reel-video');
+    const frameEl = document.getElementById('reel-frame');
     const storyboardList = document.getElementById('storyboard-list');
     if (!video || !storyboardList) return;
 
@@ -1123,7 +1124,7 @@
     const restartBtn = document.getElementById('reel-restart-btn');
     const muteBtn = document.getElementById('reel-mute-btn');
     const ccBtn = document.getElementById('reel-cc-btn');
-    const downloadBtn = document.getElementById('reel-download-btn');
+    const fsBtn = document.getElementById('reel-fs-btn');
     const timerEl = document.getElementById('reel-timer');
     const hudEl = document.getElementById('reel-hud-badge');
     const subtitleEl = document.getElementById('reel-subtitles');
@@ -1131,13 +1132,14 @@
     const klingEl = document.getElementById('scene-kling');
     const factcheckEl = document.getElementById('scene-factcheck');
 
-    let activeSceneIdx = 0;
+    const TOTAL_FALLBACK = 45;
+    let activeChapterIdx = 0;
 
-    storyboardList.innerHTML = CASE4_SCENES.map(
+    storyboardList.innerHTML = CASE4_CHAPTERS.map(
       (sc, idx) => `
         <button type="button" class="scene-card${idx === 0 ? ' is-active' : ''}" data-scene-idx="${idx}" role="tab" aria-selected="${idx === 0}">
           <div class="scene-card-top">
-            <span>Клип ${sc.num} / 03</span>
+            <span>Глава ${sc.num} / 03</span>
             <span>${sc.timeLabel}</span>
           </div>
           <strong>${escapeHtml(sc.title)}</strong>
@@ -1151,34 +1153,22 @@
       return `00:${String(s).padStart(2, '0')}`;
     }
 
-    function updateTimelineBars() {
-      const dur = video.duration && Number.isFinite(video.duration) ? video.duration : 1;
-      const cur = video.currentTime || 0;
-      timerEl.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
-
-      CASE4_SCENES.forEach((_, i) => {
-        const fill = document.getElementById(`reel-seg-${i}`);
-        if (!fill) return;
-        if (i < activeSceneIdx) fill.style.width = '100%';
-        else if (i > activeSceneIdx) fill.style.width = '0%';
-        else fill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
-      });
+    function getChapterForTime(t) {
+      for (let i = CASE4_CHAPTERS.length - 1; i >= 0; i -= 1) {
+        if (t >= CASE4_CHAPTERS[i].startSec) return CASE4_CHAPTERS[i];
+      }
+      return CASE4_CHAPTERS[0];
     }
 
-    function syncSceneUi(idx) {
-      const scene = CASE4_SCENES[idx];
-      if (!scene) return;
-      activeSceneIdx = idx;
-      hudEl.textContent = scene.hudBadge;
-      subtitleEl.textContent = scene.subtitle;
-      voiceoverEl.textContent = scene.voiceover;
-      klingEl.textContent = scene.klingPrompt;
-      factcheckEl.textContent = scene.factcheck;
-
-      if (downloadBtn) {
-        downloadBtn.href = scene.videoSrc;
-        downloadBtn.download = `open-longevity-clip-${idx + 1}.mp4`;
-      }
+    function syncChapterUi(idx) {
+      const ch = CASE4_CHAPTERS[idx];
+      if (!ch) return;
+      activeChapterIdx = idx;
+      hudEl.textContent = ch.hudBadge;
+      subtitleEl.textContent = ch.subtitle;
+      voiceoverEl.textContent = ch.voiceover;
+      klingEl.textContent = ch.klingPrompt;
+      factcheckEl.textContent = ch.factcheck;
 
       storyboardList.querySelectorAll('.scene-card').forEach((card, i) => {
         const active = i === idx;
@@ -1187,21 +1177,48 @@
       });
     }
 
-    function loadClip(idx, autoplay = false) {
-      const scene = CASE4_SCENES[idx];
-      if (!scene) return;
-      syncSceneUi(idx);
-      video.poster = scene.posterSrc;
-      video.src = scene.videoSrc;
-      video.load();
-      updateTimelineBars();
-      if (autoplay) {
-        video.play().catch(() => {});
+    function updateProgressUi() {
+      const dur = video.duration && Number.isFinite(video.duration) ? video.duration : TOTAL_FALLBACK;
+      const cur = video.currentTime || 0;
+      timerEl.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
+
+      const ch = getChapterForTime(cur);
+      if (ch.id !== activeChapterIdx) {
+        syncChapterUi(ch.id);
+      }
+
+      CASE4_CHAPTERS.forEach((item, i) => {
+        const fill = document.getElementById(`reel-seg-${i}`);
+        if (!fill) return;
+        const end = i === CASE4_CHAPTERS.length - 1 ? dur : item.endSec;
+        const span = Math.max(end - item.startSec, 0.1);
+        const pct = Math.max(0, Math.min(1, (cur - item.startSec) / span)) * 100;
+        fill.style.width = `${pct}%`;
+      });
+    }
+
+    function seekToChapter(idx, autoplay = true) {
+      const ch = CASE4_CHAPTERS[idx];
+      if (!ch) return;
+      syncChapterUi(idx);
+      const jump = () => {
+        video.currentTime = ch.startSec + 0.02;
+        updateProgressUi();
+        if (autoplay) video.play().catch(() => {});
+      };
+      if (video.readyState >= 1) {
+        jump();
+      } else {
+        video.addEventListener('loadedmetadata', jump, { once: true });
       }
     }
 
     function togglePlay() {
-      if (video.paused || video.ended) {
+      if (video.ended) {
+        video.currentTime = 0;
+        syncChapterUi(0);
+        video.play().catch(() => {});
+      } else if (video.paused) {
         video.play().catch(() => {});
       } else {
         video.pause();
@@ -1214,28 +1231,24 @@
     });
 
     video.addEventListener('pause', () => {
-      playBtn.textContent = '▶ Смотреть со звуком';
+      playBtn.textContent = video.ended ? '↺ Смотреть снова' : '▶ Смотреть 16:9 (45 с)';
       bigPlayBtn.classList.remove('is-hidden');
     });
 
-    video.addEventListener('loadedmetadata', updateTimelineBars);
-    video.addEventListener('timeupdate', updateTimelineBars);
-
     video.addEventListener('ended', () => {
-      if (activeSceneIdx < CASE4_SCENES.length - 1) {
-        loadClip(activeSceneIdx + 1, true);
-      } else {
-        loadClip(0, false);
-      }
+      playBtn.textContent = '↺ Смотреть снова';
+      bigPlayBtn.classList.remove('is-hidden');
+      updateProgressUi();
     });
+
+    video.addEventListener('loadedmetadata', updateProgressUi);
+    video.addEventListener('timeupdate', updateProgressUi);
 
     bigPlayBtn.addEventListener('click', togglePlay);
     playBtn.addEventListener('click', togglePlay);
     video.addEventListener('click', togglePlay);
 
-    restartBtn.addEventListener('click', () => {
-      loadClip(0, true);
-    });
+    restartBtn.addEventListener('click', () => seekToChapter(0, true));
 
     muteBtn.addEventListener('click', () => {
       video.muted = !video.muted;
@@ -1247,19 +1260,31 @@
       ccBtn.classList.toggle('is-active', !hidden);
     });
 
+    if (fsBtn && frameEl) {
+      fsBtn.addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) await frameEl.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch (_) {
+          // Ignore fullscreen denial
+        }
+      });
+    }
+
     storyboardList.addEventListener('click', (e) => {
       const card = e.target.closest('.scene-card[data-scene-idx]');
       if (!card) return;
-      loadClip(Number(card.dataset.sceneIdx), true);
+      seekToChapter(Number(card.dataset.sceneIdx), true);
     });
 
     document.getElementById('reel-timeline').addEventListener('click', (e) => {
       const btn = e.target.closest('.reel-seg-btn[data-scene]');
       if (!btn) return;
-      loadClip(Number(btn.dataset.scene), true);
+      seekToChapter(Number(btn.dataset.scene), true);
     });
 
-    loadClip(0, false);
+    syncChapterUi(0);
+    updateProgressUi();
   }
 
   async function init() {

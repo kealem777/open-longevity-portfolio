@@ -24,7 +24,7 @@
         <a href="#case-01">Кейс 01: Данные</a>
         <a href="#case-02">Инфографика</a>
         <a href="#case-03">Презентация</a>
-        <a href="#case-04">Видео 9:16</a>
+        <a href="#case-04">Видео 16:9</a>
         <a href="#methodology">Методология</a>
         <button type="button" id="toggle-bg-anim" class="bg-toggle-btn" aria-pressed="true">✨ Фон: ВКЛ</button>
       </nav>
@@ -90,10 +90,10 @@
           <a href="#case-04" class="roadmap-card roadmap-card-active">
             <div class="roadmap-top">
               <span class="roadmap-num">04</span>
-              <span class="status-badge status-ready">Готово · Видео 9:16</span>
+              <span class="status-badge status-ready">Готово · Видео 16:9</span>
             </div>
             <h2>Наука → Короткое видео</h2>
-            <p>3 клипа 1080p со звуком (Google Flow): эпигенетический откат зрения (OSK) по статье Nature 2020.</p>
+            <p>45-сек фильм 1920×1080 (16:9) с мастерингом звука и плавным финалом по статье Nature 2020.</p>
           </a>
         </div>
       </div>
@@ -797,12 +797,12 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
         <div class="case-header">
           <div class="case-title-wrap">
             <div class="case-kicker">
-              <span class="pill pill-emerald">Кейс 04 · Видео 9:16 (Electrobiopunk)</span>
-              <span class="pill pill-cyan">1080p со звуком · Google Flow</span>
+              <span class="pill pill-emerald">Кейс 04 · Видео 16:9 (1080p)</span>
+              <span class="pill pill-cyan">45 сек · Чистый звук + Плавный финал</span>
             </div>
-            <h2>Эпигенетический откат зрения (OSK): научный Reels по статье Nature</h2>
+            <h2>Эпигенетический откат зрения (OSK): научный ролик по статье Nature</h2>
             <p class="case-subtitle">
-              Как превратить исследование Гарвардской медицинской школы (Lu et al., <em>Nature</em>, 2020) в вирусный, но научно честный вертикальный ролик: 3 готовые 1080p-сцены со звуком и русской озвучкой из <strong>Google Flow</strong>, единый плейлист-плеер, промпты и фактчекинг.
+              Как превратить исследование Гарвардской медицинской школы (Lu et al., <em>Nature</em>, 2020) в цельный широкоформатный научный ролик <strong>16:9 (45 секунд)</strong>: генерация в Google Flow, склейка с кроссфейдами, мастеринг голоса без хрипов (<code class="inline-code">-2.0 dBTP</code>), замедленный финал и фактчекинг.
             </p>
           </div>
           <aside class="meta-card" aria-label="Первоисточник Кейса 04">
@@ -816,62 +816,63 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
             </div>
             <div class="meta-row">
               <span class="meta-key">Пайплайн</span>
-              <span class="meta-val mono">Nano Banana 3 → Google Flow (Veo 3) · Звук RU</span>
+              <span class="meta-val mono">Google Flow → FFmpeg Мастеринг звука</span>
             </div>
             <div class="meta-row">
-              <span class="meta-key">Хронометраж</span>
-              <span class="meta-val mono">3 клипа 1080p · 9:16 со звуком</span>
+              <span class="meta-key">Формат</span>
+              <span class="meta-val mono">1920×1080 (16:9) · 45 сек · -2 dBTP</span>
             </div>
           </aside>
         </div>
 
         <div class="case4-studio">
-          <!-- LEFT: REAL 3-CLIP 9:16 VIDEO PLAYLIST PLAYER -->
+          <!-- TOP: WIDE 16:9 CINEMA PLAYER -->
           <div class="reel-player-card">
             <div class="reel-frame" id="reel-frame">
-              <video id="reel-video" class="reel-video" playsinline preload="metadata" poster="./assets/reel-01-hook.jpg"></video>
+              <video id="reel-video" class="reel-video" src="./assets/open-longevity-osk-45s.mp4" poster="./assets/video-poster-16x9.jpg" playsinline preload="metadata"></video>
               <button type="button" class="reel-big-play" id="reel-big-play" aria-label="Запустить видео со звуком">▶</button>
               <div class="reel-hud-top">
-                <span class="reel-hud-badge" id="reel-hud-badge">Nature · 2020 · Клип 1/3</span>
-                <span class="reel-timer" id="reel-timer">00:00 / 00:15</span>
+                <span class="reel-hud-badge" id="reel-hud-badge">Nature · 2020 · Глава 1/3</span>
+                <span class="reel-timer" id="reel-timer">00:00 / 00:45</span>
               </div>
-              <div class="reel-subtitles" id="reel-subtitles">Нажмите ▶, чтобы запустить видео со звуком</div>
+              <div class="reel-subtitles" id="reel-subtitles">Нажмите ▶, чтобы запустить 45-секундный ролик со звуком</div>
             </div>
 
-            <div class="reel-timeline" id="reel-timeline" role="group" aria-label="Таймлайн 3 клипов ролика">
-              <button type="button" class="reel-seg-btn" data-scene="0" title="Клип 01: Хук (Царапины на диске ДНК)">
+            <div class="reel-timeline" id="reel-timeline" role="group" aria-label="Таймлайн 3 глав ролика (45 сек)">
+              <button type="button" class="reel-seg-btn" data-scene="0" title="00:00–00:15 · Глава 01: Царапины на диске ДНК">
                 <span class="reel-seg-fill" id="reel-seg-0"></span>
               </button>
-              <button type="button" class="reel-seg-btn" data-scene="1" title="Клип 02: 3 фактора OSK без c-Myc и возврат зрения">
+              <button type="button" class="reel-seg-btn" data-scene="1" title="00:15–00:30 · Глава 02: 3 фактора OSK без c-Myc">
                 <span class="reel-seg-fill" id="reel-seg-1"></span>
               </button>
-              <button type="button" class="reel-seg-btn" data-scene="2" title="Клип 03: TET1/TET2 и граница мыши ≠ люди">
+              <button type="button" class="reel-seg-btn" data-scene="2" title="00:30–00:45 · Глава 03: TET1/TET2 и плавный финал">
                 <span class="reel-seg-fill" id="reel-seg-2"></span>
               </button>
             </div>
 
             <div class="reel-controls">
               <div class="reel-controls-left">
-                <button type="button" class="btn-accent" id="reel-play-btn">▶ Смотреть со звуком</button>
+                <button type="button" class="btn-accent" id="reel-play-btn">▶ Смотреть 16:9 (45 с)</button>
                 <button type="button" class="btn-secondary" id="reel-restart-btn" title="Сначала">↺</button>
                 <button type="button" class="btn-secondary" id="reel-mute-btn" title="Включить / выключить звук">🔊</button>
                 <button type="button" class="btn-secondary is-active" id="reel-cc-btn" title="Показать / скрыть субтитры">CC</button>
+                <button type="button" class="btn-secondary" id="reel-fs-btn" title="На весь экран">⛶</button>
               </div>
-              <a class="btn-secondary" id="reel-download-btn" href="./assets/video-01-hook.mp4" download="open-longevity-clip-1.mp4" title="Скачать текущий клип MP4">⬇ MP4</a>
+              <a class="btn-secondary" id="reel-download-btn" href="./assets/open-longevity-osk-45s.mp4" download="open-longevity-osk-45s-1080p.mp4" title="Скачать готовое видео 16:9 (45 с)">⬇ Скачать MP4 (1080p)</a>
             </div>
           </div>
 
-          <!-- RIGHT: STORYBOARD & GOOGLE FLOW SHEET -->
+          <!-- BOTTOM: 3-COLUMN STORYBOARD & GOOGLE FLOW SHEET -->
           <div class="panel storyboard-panel">
             <div class="panel-header" style="margin-bottom:0">
-              <span class="badge-tag badge-emerald">Режиссёрский лист · 3 клипа (Google Flow / Veo 3)</span>
-              <span class="mono panel-meta">Автопереключение плейлиста</span>
+              <span class="badge-tag badge-emerald">Режиссёрский лист · 3 главы единого фильма (45 сек)</span>
+              <span class="mono panel-meta">Звук: 48 kHz · -16 LUFS / -2 dBTP</span>
             </div>
             <p class="panel-desc" style="margin-bottom:0">
-              Все 3 видео воспроизводятся подряд автоматически со звуком. Нажмите на любой клип ниже, чтобы сразу переключиться на него и посмотреть точный текст диктора, промпт для Google Flow и фактчек по <em>Nature</em>.
+              Нажмите на любую главу для мгновенной перемотки. В финале добавлено плавное замедление (slow-mo) и затухание кадра до 45-й секунды, чтобы ролик не обрывался резко.
             </p>
 
-            <div class="storyboard-list" id="storyboard-list" role="tablist" aria-label="Клипы ролика 1–3"></div>
+            <div class="storyboard-list" id="storyboard-list" role="tablist" aria-label="Главы ролика 1–3"></div>
 
             <div class="scene-detail-box" id="scene-detail-box" aria-live="polite">
               <div class="prod-block">
@@ -879,7 +880,7 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
                 <p id="scene-voiceover"></p>
               </div>
               <div class="prod-block">
-                <span class="prod-label">Промпт Google Flow (Frames to Video + звук)</span>
+                <span class="prod-label">Мастеринг и промпт Google Flow</span>
                 <p id="scene-kling"></p>
               </div>
               <div class="prod-block prod-block-full">
