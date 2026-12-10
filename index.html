@@ -65,13 +65,13 @@
             <p>Живой срез базы Open Genes (2 405 генов): разделение корреляции и причинности + аудит ошибок ИИ.</p>
           </a>
 
-          <a href="#case-02" class="roadmap-card">
+          <a href="#case-02" class="roadmap-card roadmap-card-active">
             <div class="roadmap-top">
               <span class="roadmap-num">02</span>
-              <span class="status-badge status-next">Следующий этап</span>
+              <span class="status-badge status-ready">Готово · Инфографика</span>
             </div>
             <h2>Статья → Научная инфографика</h2>
-            <p>Разбор клеточного механизма старения: AI-иллюстрация + чистая векторная вёрстка подписей без галлюцинаций.</p>
+            <p>Сенесцентные клетки и SASP: чистый AI-арт + векторная вёрстка с переключением слоёв и фактчекингом.</p>
           </a>
 
           <a href="#case-03" class="roadmap-card">
@@ -382,6 +382,288 @@
       </div>
     </section>
 
+    <!-- CASE 02 -->
+    <section id="case-02" class="case-section case-section-bordered">
+      <div class="container">
+        <div class="case-header">
+          <div class="case-title-wrap">
+            <div class="case-kicker">
+              <span class="pill pill-emerald">Кейс 02 · Научная инфографика</span>
+              <span class="pill pill-cyan">Гибридный AI + SVG</span>
+            </div>
+            <h2>Сенесцентные клетки и SASP: гибридная инфографика без галлюцинаций</h2>
+            <p class="case-subtitle">
+              Перевод ключевых исследований по сенолитикам (<em>Nature Medicine</em>, 2018; <em>EBioMedicine</em>, 2019) в интерактивную научную схему: ИИ генерирует только чистый клеточный арт без единой буквы, а все термины, стрелки и проверенные цифры накладываются векторным SVG-слоем.
+            </p>
+          </div>
+          <aside class="meta-card" aria-label="Первоисточники Кейса 02">
+            <div class="meta-row">
+              <span class="meta-key">Мыши (жизнь)</span>
+              <a class="meta-val meta-link mono" href="https://doi.org/10.1038/s41591-018-0092-9" target="_blank" rel="noopener noreferrer">Xu et al., Nat Med 2018 ↗</a>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Пилот у людей</span>
+              <a class="meta-val meta-link mono" href="https://doi.org/10.1016/j.ebiom.2019.08.069" target="_blank" rel="noopener noreferrer">Hickson et al., EBioMed 2019 ↗</a>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Пайплайн</span>
+              <span class="meta-val mono">AI-арт (без текста) + SVG</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Статус данных</span>
+              <span class="meta-val mono" style="color:var(--emerald)">100% проверено по DOI</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- HYBRID INFOGRAPHIC STAGE -->
+        <section class="panel infographic-panel" aria-labelledby="infographic-title">
+          <div class="chart-header">
+            <div>
+              <h3 id="infographic-title">Интерактивная 3-слойная схема: от AI-арта к фактчекнутой инфографике</h3>
+              <p class="chart-caption">
+                Переключайте слои, чтобы увидеть, как строится повторяемый гибридный пайплайн, или кликните по узлам <span class="mono">01–04</span> на схеме для разбора биологии и границ доказательности.
+              </p>
+            </div>
+            <div class="layer-pills" role="group" aria-label="Переключение слоёв инфографики">
+              <button type="button" class="filter-btn" data-layer="art">Слой 1: Чистый AI-арт</button>
+              <button type="button" class="filter-btn" data-layer="labels">Слой 2: + Векторные выноски</button>
+              <button type="button" class="filter-btn is-active" data-layer="factcheck">Слой 3: + Фактчек и DOI</button>
+            </div>
+          </div>
+
+          <div class="infographic-stage" id="infographic-stage" data-layer="factcheck">
+            <img
+              src="./assets/senescence-mechanism.jpg"
+              alt="Трёхзонная 3D-микроскопия механизма сенесцентных клеток и сенолитиков: слева сенесцентная клетка с SASP, в центре связывание сенолитиков с путями выживания, справа апоптоз сенесцентной клетки в окружении здоровых клеток"
+              class="infographic-img"
+            />
+
+            <svg viewBox="0 0 1600 900" class="infographic-overlay" role="img" aria-label="Векторные научные выноски поверх иллюстрации">
+              <defs>
+                <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+                </marker>
+                <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE" />
+                </marker>
+                <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+                </marker>
+              </defs>
+
+              <!-- LAYER 2: VECTOR LABELS & PINS -->
+              <g class="layer-labels">
+                <!-- Zone dividers -->
+                <line x1="575" y1="60" x2="575" y2="835" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" stroke-dasharray="6 8" />
+                <line x1="1045" y1="60" x2="1045" y2="835" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" stroke-dasharray="6 8" />
+
+                <!-- Zone 1 Header -->
+                <rect x="44" y="34" width="385" height="92" rx="12" fill="rgba(9,13,18,0.88)" stroke="rgba(245,158,11,0.45)" stroke-width="1.5" />
+                <text x="64" y="66" fill="#FBBF24" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">1. Сенесцентная клетка</text>
+                <text x="64" y="94" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="16">Маркеры: p16INK4A · p21CIP1 · SA-β-gal</text>
+                <text x="64" y="116" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Арест клеточного цикла, устойчивость к апоптозу</text>
+                <line x1="230" y1="126" x2="230" y2="235" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-amber)" />
+
+                <!-- Zone 1 SASP Callout (Bottom) -->
+                <rect x="260" y="705" width="305" height="94" rx="12" fill="rgba(9,13,18,0.88)" stroke="rgba(244,63,94,0.45)" stroke-width="1.5" />
+                <text x="278" y="736" fill="#FDA4AF" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">2. Фенотип SASP</text>
+                <text x="278" y="762" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="15">IL-6 · IL-1β · TNF-α · MMPs</text>
+                <text x="278" y="784" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13.5">Воспаление и «заражение» соседних клеток</text>
+                <line x1="425" y1="705" x2="425" y2="590" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-amber)" />
+
+                <!-- Zone 2 Header -->
+                <rect x="605" y="34" width="415" height="92" rx="12" fill="rgba(9,13,18,0.88)" stroke="rgba(34,211,238,0.5)" stroke-width="1.5" />
+                <text x="625" y="66" fill="#22D3EE" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">3. Сенолитики: удар D + Q</text>
+                <text x="625" y="94" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="16">Блокада SCAPs (BCL-2, PI3K/AKT, Ephrin)</text>
+                <text x="625" y="116" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Интермиттирующая схема «hit-and-run»</text>
+                <line x1="790" y1="126" x2="790" y2="225" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrow-cyan)" />
+
+                <!-- Zone 3 Header -->
+                <rect x="1080" y="34" width="476" height="92" rx="12" fill="rgba(9,13,18,0.88)" stroke="rgba(16,185,129,0.5)" stroke-width="1.5" />
+                <text x="1100" y="66" fill="#10B981" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">4. Избирательный апоптоз</text>
+                <text x="1100" y="94" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="16">Клиренс зомби-клеток · Здоровые ткани целы</text>
+                <text x="1100" y="116" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Снижение SASP-нагрузки и тканевой дисфункции</text>
+                <line x1="1310" y1="126" x2="1310" y2="330" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-emerald)" />
+
+                <!-- Interactive Clickable Pins 01-04 -->
+                <g class="diagram-pin is-selected" data-stage="1" tabindex="0" role="button" aria-label="Этап 01: Сенесцентная клетка">
+                  <circle cx="230" cy="260" r="22" fill="#090D12" stroke="#F59E0B" stroke-width="3" />
+                  <text x="230" y="266" text-anchor="middle" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">01</text>
+                </g>
+
+                <g class="diagram-pin" data-stage="2" tabindex="0" role="button" aria-label="Этап 02: Фенотип SASP">
+                  <circle cx="425" cy="560" r="22" fill="#090D12" stroke="#F43F5E" stroke-width="3" />
+                  <text x="425" y="566" text-anchor="middle" fill="#FDA4AF" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">02</text>
+                </g>
+
+                <g class="diagram-pin" data-stage="3" tabindex="0" role="button" aria-label="Этап 03: Блокада SCAPs препаратами D+Q">
+                  <circle cx="790" cy="250" r="22" fill="#090D12" stroke="#22D3EE" stroke-width="3" />
+                  <text x="790" y="256" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">03</text>
+                </g>
+
+                <g class="diagram-pin" data-stage="4" tabindex="0" role="button" aria-label="Этап 04: Апоптоз и границы доказательности">
+                  <circle cx="1310" cy="355" r="22" fill="#090D12" stroke="#10B981" stroke-width="3" />
+                  <text x="1310" y="361" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">04</text>
+                </g>
+              </g>
+
+              <!-- LAYER 3: FACT-CHECK & EVIDENCE BADGES -->
+              <g class="layer-factcheck">
+                <rect x="44" y="818" width="510" height="52" rx="10" fill="rgba(16,185,129,0.14)" stroke="rgba(245,158,11,0.55)" stroke-width="1.5" />
+                <text x="62" y="849" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600">Факт (Xu 2018): пересадка ~10 000 клеток → стойкая дисфункция</text>
+
+                <rect x="595" y="818" width="430" height="52" rx="10" fill="rgba(34,211,238,0.14)" stroke="rgba(34,211,238,0.55)" stroke-width="1.5" />
+                <text x="613" y="849" fill="#A5F3FC" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600">Мыши 24–27 мес.: +36% остаточной ПЖ · HR = 0,65</text>
+
+                <rect x="1065" y="818" width="491" height="52" rx="10" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.55)" stroke-width="1.5" />
+                <text x="1083" y="849" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600">Люди (Hickson 2019, N=9): ↓ p16/p21, НЕ доказано продление ПЖ</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 4-STAGE MECHANISM BREAKDOWN -->
+          <div class="stage-tabs" role="tablist" aria-label="Этапы механизма сенолитиков">
+            <button type="button" class="stage-tab is-active" data-stage="1" role="tab" aria-selected="true">
+              <span class="mono">01</span> Накопление и арест
+            </button>
+            <button type="button" class="stage-tab" data-stage="2" role="tab" aria-selected="false">
+              <span class="mono">02</span> Токсичный SASP
+            </button>
+            <button type="button" class="stage-tab" data-stage="3" role="tab" aria-selected="false">
+              <span class="mono">03</span> Удар D+Q по SCAPs
+            </button>
+            <button type="button" class="stage-tab" data-stage="4" role="tab" aria-selected="false">
+              <span class="mono">04</span> Результаты и границы
+            </button>
+          </div>
+
+          <div class="stage-detail" id="stage-detail-card" aria-live="polite">
+            <div class="stage-detail-head">
+              <span class="pill pill-amber mono" id="stage-badge">Этап 01 · Биология</span>
+              <h4 id="stage-heading">Стресс, повреждение ДНК и необратимый арест деления</h4>
+            </div>
+            <p id="stage-body">
+              При укорочении теломер, окислительном или онкогенном стрессе клетка уходит в сенесценцию: останавливает деление через пути <span class="inline-code">p16INK4A</span> и <span class="inline-code">p21CIP1</span>, но не погибает. Напротив, она активирует антиапоптотические каскады защиты и надолго остаётся в ткани.
+            </p>
+            <div class="stage-evidence mono" id="stage-evidence">
+              Ключевые маркеры: p16INK4A, p21CIP1, активность SA-β-gal · Xu et al., Nature Medicine (2018)
+            </div>
+          </div>
+        </section>
+
+        <!-- PROMPT FORMULA & HYBRID WORKFLOW -->
+        <div class="before-after-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="badge-tag badge-muted">Промпт-архитектура (Nano Banana 3 / Midjourney)</span>
+              <span class="mono panel-meta">Zero-Text Prompting</span>
+            </div>
+            <p class="panel-desc">
+              Главная ошибка новичков — просить генератор «нарисуй готовую инфографику с подписями». Надёжный курс учит разделять слои: ИИ отвечает только за композицию из 3 зон и тёмный фон под вёрстку, с жёстким запретом на любой текст.
+            </p>
+            <pre class="code-preview">3D scientific microscopy art, 16:9, obsidian background (#090D12),
+3 clean horizontal zones with empty top/bottom margins:
+[LEFT] stressed glowing amber senescent cell secreting fiery droplets
+[CENTER] electric-cyan crystalline compounds docking onto senescent receptors
+[RIGHT] senescent cell dissolving into vesicles beside healthy emerald cells
+NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="badge-tag badge-emerald">4 шага гибридного пайплайна</span>
+              <span class="mono panel-meta">Повторяемый процесс</span>
+            </div>
+            <p class="panel-desc">
+              Этот шаблон легко масштабируется на любую тему курса — от аутофагии до эпигенетических часов: правка формулировки от учёного занимает 10 секунд без перегенерации картинки.
+            </p>
+            <div class="hybrid-steps">
+              <div class="hybrid-step">
+                <span class="mono hybrid-num">01</span>
+                <div>
+                  <strong>Смысловой каркас из DOI</strong>
+                  <p>Фиксируем 3–4 визуальные зоны и точные числа до открытия генератора изображений.</p>
+                </div>
+              </div>
+              <div class="hybrid-step">
+                <span class="mono hybrid-num">02</span>
+                <div>
+                  <strong>Чистый AI-фон по сетке</strong>
+                  <p>Генерация в Nano Banana 3 / Midjourney с зарезервированными полями сверху и снизу.</p>
+                </div>
+              </div>
+              <div class="hybrid-step">
+                <span class="mono hybrid-num">03</span>
+                <div>
+                  <strong>Векторная типографика (SVG / Figma)</strong>
+                  <p>Все термины, индексы (<span class="inline-code">p16INK4A</span>), стрелки и шкалы — редактируемым слоем.</p>
+                </div>
+              </div>
+              <div class="hybrid-step">
+                <span class="mono hybrid-num">04</span>
+                <div>
+                  <strong>Фактчек-слой с оговорками</strong>
+                  <p>Явно разделяем доклинику на мышах и пилотные биомаркеры у людей.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 AI TRAPS CAUGHT IN CASE 02 -->
+        <section class="workflow-section" aria-labelledby="case2-errors-title">
+          <h4 id="case2-errors-title" class="errors-heading">3 реальные ошибки ИИ, пойманные при создании Кейса 02</h4>
+          <div class="errors-grid">
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №1 · Подмена базы расчёта</div>
+              <h5>«+36% к продолжительности жизни»</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Типичный заголовок от LLM</span>
+                  <p>«Коктейль D+Q продлил жизнь мышам на 36%!» — читатель думает, что мыши жили на треть дольше от рождения.</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">После сверки с Xu et al., 2018</span>
+                  <p>Терапию начинали в глубокой старости (24–27 мес.): на <strong>36%</strong> выросла <strong>остаточная медианная жизнь после старта лечения</strong> (<em>post-treatment survival</em>), при <code class="inline-code">HR = 0,65</code>.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №2 · Перенос на человека</div>
+              <h5>Преждевременный вывод о людях</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Галлюцинация обобщения</span>
+                  <p>«Клинические испытания подтвердили омоложение и продление жизни у людей после приёма дазатиниба и кверцетина».</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">После сверки с Hickson et al., 2019</span>
+                  <p>Открытый пилот Фазы 1 (<code class="inline-code">N = 9</code>, диабетическая болезнь почек) показал только снижение маркеров <code class="inline-code">p16/p21/SA-β-gal</code> в жировой ткани на 11-й день — не продление жизни.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №3 · Продакшн-процесс</div>
+              <h5>Текст, «запечённый» внутри AI-арта</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Одношаговая генерация</span>
+                  <p>Попытка сгенерировать схему с подписями одной картинкой даёт опечатки в терминах и невозможность поправить цифру без перерисовки всей сцены.</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">Гибридный стандарт курса</span>
+                  <p>Отдельный слой фоновой иллюстрации + отдельный SVG-слой подписей дают 0% опечаток и мгновенную адаптацию под обратную связь от научного редактора.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <!-- UPCOMING FORMATS & COURSE METHODOLOGY -->
     <section class="upcoming-section">
       <div class="container">
@@ -389,24 +671,15 @@
           <span class="pill pill-cyan">Полный охват форматов вакансии</span>
           <h2>Следующие кейсы и структура курса</h2>
           <p>
-            Чтобы закрыть все требования программы (графики, иллюстрации, презентации, видео в духе Electrobiopunk), в следующих итерациях в это портфолио добавляются ещё 3 сквозных кейса и методический модуль.
+            Первые два формата (интерактивные данные и гибридная научная инфографика) уже работают на этой странице. Далее — презентация по исследованию и короткое видео в стиле Electrobiopunk.
           </p>
         </div>
 
-        <div class="upcoming-grid">
-          <article id="case-02" class="upcoming-card">
-            <div class="upcoming-top">
-              <span class="mono">Кейс 02 · Инфографика</span>
-              <span class="status-badge status-next">В планах</span>
-            </div>
-            <h3>AI-иллюстрация + векторная научная схема</h3>
-            <p>Генерация биологических визуалов (Midjourney / Nano Banana 3) с выносом всех подписей, цифр и ссылок в чистую вёрстку, чтобы избежать искажённого текста и выдуманных органелл.</p>
-          </article>
-
+        <div class="upcoming-grid upcoming-grid-two">
           <article id="case-03" class="upcoming-card">
             <div class="upcoming-top">
               <span class="mono">Кейс 03 · Презентация</span>
-              <span class="status-badge status-next">В планах</span>
+              <span class="status-badge status-next">Следующий шаг</span>
             </div>
             <h3>Разбор научной статьи в питч-дек (8–10 слайдов)</h3>
             <p>Превращение плотного исследования (например, ITP: рапамицин, акарбоза, 17α-эстрадиол и половой диморфизм) в презентацию для инвесторов и широкой аудитории.</p>

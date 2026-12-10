@@ -468,7 +468,88 @@
     });
   }
 
+  const CASE2_STAGES = {
+    '1': {
+      badge: 'Этап 01 · Биология',
+      badgeClass: 'pill pill-amber mono',
+      title: 'Стресс, повреждение ДНК и необратимый арест деления',
+      body: 'При укорочении теломер, окислительном или онкогенном стрессе клетка уходит в сенесценцию: останавливает деление через пути <span class="inline-code">p16INK4A</span> и <span class="inline-code">p21CIP1</span>, но не погибает. Напротив, она активирует антиапоптотические каскады защиты и надолго остаётся в ткани.',
+      evidence: 'Ключевые маркеры: p16INK4A, p21CIP1, активность SA-β-gal · Xu et al., Nature Medicine (2018)',
+    },
+    '2': {
+      badge: 'Этап 02 · SASP и эффект свидетеля',
+      badgeClass: 'pill pill-amber mono',
+      title: 'Токсичный секретом SASP разрушает соседние здоровые ткани',
+      body: 'Сенесцентные клетки выделяют коктейль провоспалительных цитокинов, хемокинов и протеаз (SASP: <span class="inline-code">IL-6</span>, <span class="inline-code">IL-1β</span>, <span class="inline-code">TNF-α</span>, <span class="inline-code">MMPs</span>). В эксперименте Xu et al. пересадка всего ~10 000 таких клеток молодым мышам вызывала стойкую физическую дисфункцию и запускала сенесценцию в здоровых клетках хозяина.',
+      evidence: 'Пересадка ~10 000 сенесцентных клеток → стойкая физическая дисфункция и рост риска смерти · Xu et al. (2018)',
+    },
+    '3': {
+      badge: 'Этап 03 · Механизм сенолитиков',
+      badgeClass: 'pill pill-cyan mono',
+      title: 'Интермиттирующий удар D+Q по путям выживания (SCAPs)',
+      body: '«Клетки-зомби» выживают за счёт про-выживательных сетей SCAPs (BCL-2/BCL-xL, PI3K/AKT, эфрины). Комбинация <strong>дазатиниба и кверцетина (D+Q)</strong> временно отключает эти щиты по схеме «hit-and-run» (редкими курсами), не требуя постоянного присутствия препарата в крови.',
+      evidence: 'Схема у старых мышей (24–27 мес.): интермиттирующий пероральный приём D+Q раз в 2 недели · Xu et al. (2018)',
+    },
+    '4': {
+      badge: 'Этап 04 · Результаты и честные границы',
+      badgeClass: 'pill pill-emerald mono',
+      title: 'Избирательный апоптоз: +36% у старых мышей vs пилот биомаркеров у людей',
+      body: 'Лишённые защиты сенесцентные клетки уходят в апоптоз, а здоровые клетки остаются целыми. У старых мышей (24–27 мес.) D+Q увеличил <strong>остаточную медианную продолжительность жизни на +36%</strong> (коэффициент риска смертности <code class="inline-code">HR = 0,65</code>). У людей в пилоте Фазы 1 (<code class="inline-code">N = 9</code>) пока показано только снижение маркеров <code class="inline-code">p16/p21</code> в жировой ткани на 11-й день.',
+      evidence: 'Мыши: Xu et al., Nat Med 2018 (doi:10.1038/s41591-018-0092-9) · Люди: Hickson et al., EBioMedicine 2019 (N=9)',
+    },
+  };
+
+  function selectCase2Stage(stageId) {
+    const item = CASE2_STAGES[stageId];
+    if (!item) return;
+
+    document.querySelectorAll('.stage-tab').forEach((tab) => {
+      const active = tab.dataset.stage === stageId;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    document.querySelectorAll('.diagram-pin').forEach((pin) => {
+      pin.classList.toggle('is-selected', pin.dataset.stage === stageId);
+    });
+
+    const badge = document.getElementById('stage-badge');
+    badge.className = item.badgeClass;
+    badge.textContent = item.badge;
+    document.getElementById('stage-heading').textContent = item.title;
+    document.getElementById('stage-body').innerHTML = item.body;
+    document.getElementById('stage-evidence').textContent = item.evidence;
+  }
+
+  function bindCase2Events() {
+    const stageEl = document.getElementById('infographic-stage');
+    if (!stageEl) return;
+
+    document.querySelectorAll('.layer-pills .filter-btn[data-layer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.layer-pills .filter-btn[data-layer]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        stageEl.dataset.layer = btn.dataset.layer || 'factcheck';
+      });
+    });
+
+    document.querySelectorAll('.stage-tab[data-stage]').forEach((tab) => {
+      tab.addEventListener('click', () => selectCase2Stage(tab.dataset.stage));
+    });
+
+    document.querySelectorAll('.diagram-pin[data-stage]').forEach((pin) => {
+      pin.addEventListener('click', () => selectCase2Stage(pin.dataset.stage));
+      pin.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectCase2Stage(pin.dataset.stage);
+        }
+      });
+    });
+  }
+
   async function init() {
+    bindCase2Events();
     try {
       state.data = await loadData();
       renderMetaAndKpis(state.data);

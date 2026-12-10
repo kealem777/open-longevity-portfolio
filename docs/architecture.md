@@ -22,6 +22,8 @@ D:\Projects\OpenLongevityPortfolio\
 ├── data/
 │   ├── open-genes-summary.json         # Проверенный компактный срез данных (JSON)
 │   └── open-genes-summary.js           # JS-обёртка window.OPEN_GENES_DATA для file://
+├── assets/
+│   └── senescence-mechanism.jpg        # Чистая 3-зонная 3D-иллюстрация (без текста) для Кейса 02
 ├── index.html                          # Главная страница портфолио (RU)
 ├── styles.css                          # Дизайн-система тёмной научной лаборатории
 └── app.js                              # Интерактивные графики, фильтры, поиск и фактчекинг
