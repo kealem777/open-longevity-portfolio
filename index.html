@@ -21,31 +21,60 @@
         <span class="brand-text">AI × Наука <span class="brand-muted">/ Портфолио</span></span>
       </a>
       <nav class="site-nav" aria-label="Навигация по разделам">
-        <a href="#case-01">Кейс 01: Данные</a>
-        <a href="#case-02">Инфографика</a>
-        <a href="#case-03">Презентация</a>
-        <a href="#case-04">Видео 16:9</a>
-        <a href="#methodology">Методология</a>
+        <a href="#case-01" data-nav-target="case-01">01 · Данные</a>
+        <a href="#case-02" data-nav-target="case-02">02 · Инфографика</a>
+        <a href="#case-03" data-nav-target="case-03">03 · Презентация</a>
+        <a href="#case-04" data-nav-target="case-04">04 · Видео 16:9</a>
+        <a href="#methodology" data-nav-target="methodology">Методология</a>
         <button type="button" id="toggle-bg-anim" class="bg-toggle-btn" aria-pressed="true">✨ Фон: ВКЛ</button>
       </nav>
     </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+    </div>
   </header>
+
+  <aside class="story-rail" id="story-rail" aria-label="Навигация по частям презентации">
+    <a href="#top" class="rail-item is-active" data-rail-target="top">
+      <span class="rail-label">Старт</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#case-01" class="rail-item" data-rail-target="case-01">
+      <span class="rail-label">01 · Данные</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#case-02" class="rail-item" data-rail-target="case-02">
+      <span class="rail-label">02 · Инфографика</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#case-03" class="rail-item" data-rail-target="case-03">
+      <span class="rail-label">03 · Презентация</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#case-04" class="rail-item" data-rail-target="case-04">
+      <span class="rail-label">04 · Видео 16:9</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#methodology" class="rail-item" data-rail-target="methodology">
+      <span class="rail-label">Методика</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+  </aside>
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="hero-stage">
       <div class="container">
-        <div class="hero-eyebrow">
+        <div class="hero-eyebrow" data-reveal="up">
           <span class="pill pill-emerald">Спецпроект под задачи Open Longevity</span>
-          <span class="pill pill-mono">Данные · ИИ · Фактчекинг · Методика</span>
+          <span class="pill pill-mono">4 части · Листайте колёсиком вниз</span>
         </div>
-        <h1>Превращаю сложные научные данные в точные визуальные истории</h1>
-        <p class="hero-lead">
-          Здесь собраны практические кейсы на стыке науки о долголетии, анализа первоисточников и AI-пайплайнов.
-          Ключевой принцип — <strong>повторяемый рабочий процесс с обязательным фактчекингом</strong>: ИИ ускоряет разбор и продакшн, но цифры и биологический смысл проверяются кодом и статьёй.
+        <h1 data-reveal="up" style="--reveal-delay: 70ms">Делаем науку интересной, точной и восприимчивой</h1>
+        <p class="hero-lead" data-reveal="up" style="--reveal-delay: 140ms">
+          Превращаем сложные научные данные, статьи и биологические базы в живые графики, инфографику, питч-деки и видео с помощью ИИ — с обязательным фактчекингом по DOI.
         </p>
 
-        <div class="stack-bar" aria-label="Рабочий стек инструментов">
+        <div class="stack-bar" aria-label="Рабочий стек инструментов" data-reveal="up" style="--reveal-delay: 200ms">
           <span class="stack-label">Рабочий стек:</span>
           <div class="stack-pills">
             <span class="stack-pill">ChatGPT</span>
@@ -60,7 +89,7 @@
         </div>
 
         <div class="roadmap-grid" aria-label="Дорожная карта 4 форматов">
-          <a href="#case-01" class="roadmap-card roadmap-card-active">
+          <a href="#case-01" class="roadmap-card roadmap-card-active" data-reveal="up" style="--reveal-delay: 120ms">
             <div class="roadmap-top">
               <span class="roadmap-num">01</span>
               <span class="status-badge status-ready">Готово · Интерактив</span>
@@ -69,7 +98,7 @@
             <p>Живой срез базы Open Genes (2 405 генов): разделение корреляции и причинности + аудит ошибок ИИ.</p>
           </a>
 
-          <a href="#case-02" class="roadmap-card roadmap-card-active">
+          <a href="#case-02" class="roadmap-card roadmap-card-active" data-reveal="up" style="--reveal-delay: 200ms">
             <div class="roadmap-top">
               <span class="roadmap-num">02</span>
               <span class="status-badge status-ready">Готово · Инфографика</span>
@@ -78,7 +107,7 @@
             <p>Сенесцентные клетки и SASP: чистый AI-арт + векторная вёрстка с переключением слоёв и фактчекингом.</p>
           </a>
 
-          <a href="#case-03" class="roadmap-card roadmap-card-active">
+          <a href="#case-03" class="roadmap-card roadmap-card-active" data-reveal="up" style="--reveal-delay: 280ms">
             <div class="roadmap-top">
               <span class="roadmap-num">03</span>
               <span class="status-badge status-ready">Готово · Питч-дек</span>
@@ -87,7 +116,7 @@
             <p>9-слайдовый питч-дек по 20 годам программы NIA ITP: половой диморфизм, заметки спикера и PDF.</p>
           </a>
 
-          <a href="#case-04" class="roadmap-card roadmap-card-active">
+          <a href="#case-04" class="roadmap-card roadmap-card-active" data-reveal="up" style="--reveal-delay: 360ms">
             <div class="roadmap-top">
               <span class="roadmap-num">04</span>
               <span class="status-badge status-ready">Готово · Видео 16:9</span>
@@ -96,13 +125,42 @@
             <p>35-сек фильм 1920×1080 (16:9) с чистой русской озвучкой и фактчекингом по статье Nature 2020.</p>
           </a>
         </div>
+
+        <a href="#case-01" class="scroll-cue" data-reveal="up" style="--reveal-delay: 420ms">
+          <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
+          <span>Листайте колёсиком — Часть 01: Научные данные</span>
+        </a>
       </div>
     </section>
 
     <!-- CASE 01 -->
     <section id="case-01" class="case-section">
-      <div class="container">
-        <div class="case-header">
+      <div class="chapter-opener chapter-theme-01">
+        <div class="chapter-orb" aria-hidden="true"></div>
+        <span class="chapter-watermark mono" data-parallax="0.18" aria-hidden="true">01</span>
+        <div class="container chapter-inner">
+          <div class="chapter-kicker">
+            <span class="pill pill-emerald">Часть 01 / 04 · Научные данные → Живой график</span>
+          </div>
+          <h2 class="chapter-display">Делаем сложные данные живыми и понятными</h2>
+          <div class="chapter-line" aria-hidden="true"></div>
+          <p class="chapter-lead">
+            Разбираем 2 405 генов открытой базы Open Genes и показываем, как отличить наблюдательную корреляцию от доказанного продления жизни — без галлюцинаций ИИ.
+          </p>
+          <div class="chapter-chips">
+            <span class="chapter-chip">2 405 генов Open Genes</span>
+            <span class="chapter-chip">Интерактивные SVG-графики</span>
+            <span class="chapter-chip">3 ошибки ИИ разобраны</span>
+          </div>
+          <a href="#case-01-body" class="chapter-cue">
+            <span>Перейти к графикам и таблице</span>
+            <span class="chapter-cue-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="case-01-body" class="container case-body">
+        <div class="case-header" data-reveal="up">
           <div class="case-title-wrap">
             <div class="case-kicker">
               <span class="pill pill-emerald">Кейс 01 · Работа с данными</span>
@@ -135,7 +193,7 @@
 
         <!-- BEFORE / AFTER -->
         <div class="before-after-grid">
-          <div class="panel panel-before">
+          <div class="panel panel-before" data-reveal="up" style="--reveal-delay: 60ms">
             <div class="panel-header">
               <span class="badge-tag badge-muted">Было · Сырой ответ API</span>
               <span class="mono panel-meta" id="raw-gene-label">SIRT6 (JSON)</span>
@@ -147,7 +205,7 @@
             <pre class="code-preview" id="raw-json-preview" aria-label="Пример сырого JSON из Open Genes">Загрузка примера JSON...</pre>
           </div>
 
-          <div class="panel panel-after">
+          <div class="panel panel-after" data-reveal="up" style="--reveal-delay: 140ms">
             <div class="panel-header">
               <span class="badge-tag badge-emerald">Стало · Проверенная воронка доказательности</span>
               <span class="mono panel-meta">N = 2 405</span>
@@ -181,7 +239,7 @@
         </div>
 
         <!-- CHART 1: 12 CRITERIA -->
-        <section class="panel chart-panel" aria-labelledby="chart1-title">
+        <section class="panel chart-panel" aria-labelledby="chart1-title" data-reveal="up">
           <div class="chart-header">
             <div>
               <h3 id="chart1-title">График 1. Структура доказательности: все 12 критериев Open Genes</h3>
@@ -209,7 +267,7 @@
         </section>
 
         <!-- CHART 2: MECHANISMS COMPARISON -->
-        <section class="panel chart-panel" aria-labelledby="chart2-title">
+        <section class="panel chart-panel" aria-labelledby="chart2-title" data-reveal="up">
           <div class="chart-header">
             <div>
               <h3 id="chart2-title">График 2. Как меняется профиль механизмов старения при переходе к «золотому ядру»</h3>
@@ -233,7 +291,7 @@
         </section>
 
         <!-- EXPLORER: 78 GENES -->
-        <section class="panel explorer-panel" aria-labelledby="explorer-title">
+        <section class="panel explorer-panel" aria-labelledby="explorer-title" data-reveal="up">
           <div class="explorer-header">
             <div>
               <h3 id="explorer-title">Интерактивный навигатор: 78 генов продления жизни млекопитающих (критерий #6)</h3>
@@ -290,7 +348,7 @@
         </section>
 
         <!-- WORKFLOW & FACT-CHECKING -->
-        <section class="workflow-section" aria-labelledby="workflow-title">
+        <section class="workflow-section" aria-labelledby="workflow-title" data-reveal="up">
           <div class="section-intro">
             <span class="pill pill-amber">Методология и защита от галлюцинаций</span>
             <h3 id="workflow-title">Повторяемый Workflow &amp; Фактчекинг этого кейса</h3>
@@ -388,8 +446,32 @@
 
     <!-- CASE 02 -->
     <section id="case-02" class="case-section case-section-bordered">
-      <div class="container">
-        <div class="case-header">
+      <div class="chapter-opener chapter-theme-02">
+        <div class="chapter-orb" aria-hidden="true"></div>
+        <span class="chapter-watermark mono" data-parallax="0.18" aria-hidden="true">02</span>
+        <div class="container chapter-inner">
+          <div class="chapter-kicker">
+            <span class="pill pill-emerald">Часть 02 / 04 · Научная статья → Инфографика и 3D-арт</span>
+          </div>
+          <h2 class="chapter-display">Сложная биология на одном живом экране</h2>
+          <div class="chapter-line" aria-hidden="true"></div>
+          <p class="chapter-lead">
+            Начало визуальной презентации: чистая 3D-микроскопия, голографический параллакс, переключение научных слоёв и 0% опечаток по статьям Nature Medicine.
+          </p>
+          <div class="chapter-chips">
+            <span class="chapter-chip">3D-голограмма с параллаксом</span>
+            <span class="chapter-chip">3 интерактивных слоя</span>
+            <span class="chapter-chip">Гибрид AI-арт + SVG</span>
+          </div>
+          <a href="#case-02-body" class="chapter-cue">
+            <span>Открыть живую инфографику</span>
+            <span class="chapter-cue-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="case-02-body" class="container case-body">
+        <div class="case-header" data-reveal="up">
           <div class="case-title-wrap">
             <div class="case-kicker">
               <span class="pill pill-emerald">Кейс 02 · Научная инфографика</span>
@@ -421,7 +503,7 @@
         </div>
 
         <!-- HYBRID INFOGRAPHIC STAGE -->
-        <section class="panel infographic-panel" aria-labelledby="infographic-title">
+        <section class="panel infographic-panel" aria-labelledby="infographic-title" data-reveal="zoom">
           <div class="chart-header">
             <div>
               <h3 id="infographic-title">Интерактивная 3-слойная схема: от AI-арта к фактчекнутой инфографике</h3>
@@ -562,7 +644,7 @@
 
         <!-- PROMPT FORMULA & HYBRID WORKFLOW -->
         <div class="before-after-grid">
-          <div class="panel">
+          <div class="panel" data-reveal="up" style="--reveal-delay: 60ms">
             <div class="panel-header">
               <span class="badge-tag badge-muted">Промпт-архитектура (Nano Banana 3 / Midjourney)</span>
               <span class="mono panel-meta">Zero-Text Prompting</span>
@@ -578,7 +660,7 @@
 NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
           </div>
 
-          <div class="panel">
+          <div class="panel" data-reveal="up" style="--reveal-delay: 140ms">
             <div class="panel-header">
               <span class="badge-tag badge-emerald">4 шага гибридного пайплайна</span>
               <span class="mono panel-meta">Повторяемый процесс</span>
@@ -620,7 +702,7 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
         </div>
 
         <!-- 3 AI TRAPS CAUGHT IN CASE 02 -->
-        <section class="workflow-section" aria-labelledby="case2-errors-title">
+        <section class="workflow-section" aria-labelledby="case2-errors-title" data-reveal="up">
           <h4 id="case2-errors-title" class="errors-heading">3 реальные ошибки ИИ, пойманные при создании Кейса 02</h4>
           <div class="errors-grid">
             <article class="error-card">
@@ -674,8 +756,32 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
 
     <!-- CASE 03 -->
     <section id="case-03" class="case-section case-section-bordered">
-      <div class="container">
-        <div class="case-header">
+      <div class="chapter-opener chapter-theme-03">
+        <div class="chapter-orb" aria-hidden="true"></div>
+        <span class="chapter-watermark mono" data-parallax="0.18" aria-hidden="true">03</span>
+        <div class="container chapter-inner">
+          <div class="chapter-kicker">
+            <span class="pill pill-emerald">Часть 03 / 04 · 20 лет исследований → Питч-дек</span>
+          </div>
+          <h2 class="chapter-display">От 5 научных статей к убедительной презентации</h2>
+          <div class="chapter-line" aria-hidden="true"></div>
+          <p class="chapter-lead">
+            9 интерактивных слайдов по программе NIA ITP: половой диморфизм препаратов долголетия, заметки спикера и экспорт всей колоды в PDF.
+          </p>
+          <div class="chapter-chips">
+            <span class="chapter-chip">9 слайдов формата 16:9</span>
+            <span class="chapter-chip">Парный график по полу</span>
+            <span class="chapter-chip">Заметки спикера + PDF</span>
+          </div>
+          <a href="#case-03-body" class="chapter-cue">
+            <span>Листать презентацию</span>
+            <span class="chapter-cue-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="case-03-body" class="container case-body">
+        <div class="case-header" data-reveal="up">
           <div class="case-title-wrap">
             <div class="case-kicker">
               <span class="pill pill-emerald">Кейс 03 · Презентация / Питч-дек</span>
@@ -707,7 +813,7 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
         </div>
 
         <!-- INTERACTIVE DECK SHELL -->
-        <section class="panel deck-shell" aria-labelledby="deck-heading">
+        <section class="panel deck-shell" aria-labelledby="deck-heading" data-reveal="zoom">
           <h3 id="deck-heading" class="visually-hidden" style="position:absolute;left:-9999px">Интерактивный питч-дек NIA ITP</h3>
           <div class="deck-toolbar">
             <div class="deck-nav-group">
@@ -739,7 +845,7 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
         </section>
 
         <!-- 3 AI TRAPS CAUGHT IN CASE 03 -->
-        <section class="workflow-section" aria-labelledby="case3-errors-title">
+        <section class="workflow-section" aria-labelledby="case3-errors-title" data-reveal="up">
           <h4 id="case3-errors-title" class="errors-heading">3 реальные ошибки ИИ, пойманные при создании Кейса 03</h4>
           <div class="errors-grid">
             <article class="error-card">
@@ -793,8 +899,32 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
 
     <!-- CASE 04 -->
     <section id="case-04" class="case-section case-section-bordered">
-      <div class="container">
-        <div class="case-header">
+      <div class="chapter-opener chapter-theme-04">
+        <div class="chapter-orb" aria-hidden="true"></div>
+        <span class="chapter-watermark mono" data-parallax="0.18" aria-hidden="true">04</span>
+        <div class="container chapter-inner">
+          <div class="chapter-kicker">
+            <span class="pill pill-emerald">Часть 04 / 04 · Научный сторителлинг → Видео 16:9</span>
+          </div>
+          <h2 class="chapter-display">Финал: наука, которую смотрят до конца</h2>
+          <div class="chapter-line" aria-hidden="true"></div>
+          <p class="chapter-lead">
+            Эпигенетический откат зрения (OSK, Nature 2020) в формате 35-секундного широкоформатного фильма 1080p с русской озвучкой и честным фактчекингом.
+          </p>
+          <div class="chapter-chips">
+            <span class="chapter-chip">1920×1080 (16:9) · 35 сек</span>
+            <span class="chapter-chip">Чистая русская озвучка</span>
+            <span class="chapter-chip">3 главы + фактчек</span>
+          </div>
+          <a href="#case-04-body" class="chapter-cue">
+            <span>Смотреть фильм</span>
+            <span class="chapter-cue-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="case-04-body" class="container case-body">
+        <div class="case-header" data-reveal="up">
           <div class="case-title-wrap">
             <div class="case-kicker">
               <span class="pill pill-emerald">Кейс 04 · Видео 16:9 (1080p)</span>
@@ -827,7 +957,7 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
 
         <div class="case4-studio">
           <!-- TOP: WIDE 16:9 CINEMA PLAYER -->
-          <div class="reel-player-card">
+          <div class="reel-player-card" data-reveal="zoom">
             <div class="reel-frame" id="reel-frame">
               <video id="reel-video" class="reel-video" src="./assets/open-longevity-osk-35s.mp4" poster="./assets/video-poster-16x9.jpg" playsinline preload="metadata"></video>
               <button type="button" class="reel-big-play" id="reel-big-play" aria-label="Запустить видео со звуком">▶</button>
@@ -863,7 +993,7 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
           </div>
 
           <!-- BOTTOM: 3-COLUMN STORYBOARD & GOOGLE FLOW SHEET -->
-          <div class="panel storyboard-panel">
+          <div class="panel storyboard-panel" data-reveal="up" style="--reveal-delay: 100ms">
             <div class="panel-header" style="margin-bottom:0">
               <span class="badge-tag badge-emerald">Режиссёрский лист · 3 главы единого фильма (35 сек)</span>
               <span class="mono panel-meta">1920×1080 · 30 fps · H.264 + AAC</span>
@@ -892,7 +1022,7 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
         </div>
 
         <!-- 3 AI TRAPS CAUGHT IN CASE 04 -->
-        <section class="workflow-section" aria-labelledby="case4-errors-title">
+        <section class="workflow-section" aria-labelledby="case4-errors-title" data-reveal="up">
           <h4 id="case4-errors-title" class="errors-heading">3 реальные ошибки ИИ, пойманные при создании Кейса 04</h4>
           <div class="errors-grid">
             <article class="error-card">
@@ -947,24 +1077,24 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
     <!-- COURSE METHODOLOGY FINALE -->
     <section class="upcoming-section">
       <div class="container">
-        <section id="methodology" class="course-teaser">
+        <section id="methodology" class="course-teaser" data-reveal="up">
           <div class="course-teaser-head">
             <span class="pill pill-emerald">Все 4 формата портфолио готовы · Методика курса</span>
             <h3>Концепт 3-недельного курса для учёных и медиа-креаторов</h3>
             <p>Каждый из 4 кейсов выше — готовый эталонный пример того, что выпускник курса создаст от понимания статьи до публикации.</p>
           </div>
           <div class="weeks-grid">
-            <article class="week-card">
+            <article class="week-card" data-reveal="up" style="--reveal-delay: 60ms">
               <span class="week-label mono">Неделя 1</span>
               <h4>Данные, смысл и фактчекинг</h4>
               <p>Разбор статьи, отделение корреляции от причинности, базовый анализ данных через ИИ с проверкой кодом и создание точных графиков.</p>
             </article>
-            <article class="week-card">
+            <article class="week-card" data-reveal="up" style="--reveal-delay: 140ms">
               <span class="week-label mono">Неделя 2</span>
               <h4>Инфографика и презентации</h4>
               <p>Визуальный сторителлинг, гибридный пайплайн (AI-арт + чистая типографика), сборка убедительной научной презентации или питч-дека.</p>
             </article>
-            <article class="week-card">
+            <article class="week-card" data-reveal="up" style="--reveal-delay: 220ms">
               <span class="week-label mono">Неделя 3</span>
               <h4>Видео-сторителлинг и защита</h4>
               <p>Сценарий и хуки, генерация сцен и озвучки, сборка динамичного 30–45 сек ролика в духе Electrobiopunk и защита итогового кейса по чек-листу качества.</p>

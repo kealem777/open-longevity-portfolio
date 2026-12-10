@@ -62,6 +62,30 @@
     return res.json();
   }
 
+  function animateKpiValue(el, target) {
+    if (!el) return;
+    const finalText = formatInt(target);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || target <= 0) {
+      el.textContent = finalText;
+      return;
+    }
+
+    const duration = 900;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = formatInt(Math.round(target * eased));
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = finalText;
+      }
+    };
+    requestAnimationFrame(tick);
+  }
+
   function renderMetaAndKpis(data) {
     const { meta, summary, rawSampleGene } = data;
 
@@ -69,12 +93,35 @@
     document.getElementById('meta-fetched-at').textContent = formatDateRu(meta.fetchedAt);
     document.getElementById('meta-total-genes').textContent = `${formatInt(summary.totalGenes)} генов`;
 
-    document.getElementById('kpi-total').textContent = formatInt(summary.totalGenes);
-    document.getElementById('kpi-only9').textContent = formatInt(summary.onlyHumanAgeChangeCount);
+    const kpiTargets = [
+      [document.getElementById('kpi-total'), summary.totalGenes],
+      [document.getElementById('kpi-only9'), summary.onlyHumanAgeChangeCount],
+      [document.getElementById('kpi-multi'), summary.multiCriteriaCount],
+      [document.getElementById('kpi-mammal'), summary.mammalianLifespanExtendCount],
+    ];
+    kpiTargets.forEach(([el, val]) => {
+      if (el) el.textContent = formatInt(val);
+    });
+
+    const kpiGrid = document.getElementById('kpi-grid');
+    if (kpiGrid && 'IntersectionObserver' in window) {
+      let played = false;
+      const kpiObs = new IntersectionObserver(
+        (entries) => {
+          if (played) return;
+          if (entries.some((e) => e.isIntersecting)) {
+            played = true;
+            kpiTargets.forEach(([el, val]) => animateKpiValue(el, val));
+            kpiObs.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      kpiObs.observe(kpiGrid);
+    }
+
     document.getElementById('kpi-only9-pct').textContent = `${formatPct(summary.onlyHumanAgeChangePct)} — только критерий #9 (человек)`;
-    document.getElementById('kpi-multi').textContent = formatInt(summary.multiCriteriaCount);
     document.getElementById('kpi-multi-pct').textContent = `${formatPct(summary.multiCriteriaPct)} — ≥ 2 критериев`;
-    document.getElementById('kpi-mammal').textContent = formatInt(summary.mammalianLifespanExtendCount);
     document.getElementById('kpi-mammal-pct').textContent = `${formatPct(summary.mammalianLifespanExtendPct)} — строго критерий #6`;
 
     if (rawSampleGene) {
@@ -197,13 +244,14 @@
       });
 
       const bar = createSvgEl('rect', {
-        class: 'bar-fill',
+        class: 'bar-fill bar-fill-rect',
         x: labelWidth,
         y: y + 8,
         width: barWidth,
         height: 19,
         rx: 6,
         fill: gradId,
+        style: `--bar-delay: ${idx * 42}ms`,
       });
 
       const valText = createSvgEl('text', {
@@ -380,13 +428,14 @@
       });
 
       const bar = createSvgEl('rect', {
-        class: 'bar-fill',
+        class: 'bar-fill bar-fill-rect',
         x: labelWidth,
         y: y + 7,
         width: barWidth,
         height: 20,
         rx: 6,
         fill: `url(#grad-mech-${idx})`,
+        style: `--bar-delay: ${idx * 42}ms`,
       });
 
       const valText = createSvgEl('text', {
@@ -1003,6 +1052,9 @@
       const slide = CASE3_SLIDES[currentIdx];
 
       viewport.innerHTML = renderSlideHtml(slide);
+      viewport.classList.remove('is-slide-anim');
+      void viewport.offsetWidth;
+      viewport.classList.add('is-slide-anim');
       counterEl.textContent = `${slide.num} / 09`;
       progressEl.style.width = `${((currentIdx + 1) / CASE3_SLIDES.length) * 100}%`;
       notesText.textContent = slide.notes;
@@ -1287,7 +1339,127 @@
     updateProgressUi();
   }
 
+  function initScrollytelling() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal], .chapter-opener'));
+    const parallaxEls = Array.from(document.querySelectorAll('.chapter-watermark[data-parallax]'));
+    const progressFill = document.getElementById('scroll-progress-fill');
+    const railItems = Array.from(document.querySelectorAll('.story-rail a[data-rail-target]'));
+    const navItems = Array.from(document.querySelectorAll('.site-nav a[data-nav-target]'));
+    const sectionIds = ['top', 'case-01', 'case-02', 'case-03', 'case-04', 'methodology'];
+    const sectionEls = sectionIds
+      .map((id) => ({ id, el: document.getElementById(id) }))
+      .filter((entry) => entry.el);
+
+    if (!reducedMotion) {
+      document.documentElement.classList.add('js-anim');
+    }
+
+    function revealVisibleNow() {
+      const vh = window.innerHeight || 900;
+      for (const el of revealEls) {
+        if (el.classList.contains('is-visible')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh * 0.94) {
+          el.classList.add('is-visible');
+        }
+      }
+    }
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObs.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      );
+      revealEls.forEach((el) => revealObs.observe(el));
+      revealVisibleNow();
+    }
+
+    const bgToggleBtn = document.getElementById('toggle-bg-anim');
+    if (bgToggleBtn) {
+      const syncMotionPause = () => {
+        const isActive = bgToggleBtn.getAttribute('aria-pressed') !== 'false';
+        document.body.classList.toggle('motion-paused', !isActive);
+      };
+      syncMotionPause();
+      if ('MutationObserver' in window) {
+        new MutationObserver(syncMotionPause).observe(bgToggleBtn, {
+          attributes: true,
+          attributeFilter: ['aria-pressed'],
+        });
+      }
+    }
+
+    let ticking = false;
+    function updateScrollEffects() {
+      ticking = false;
+      const scrollTop = window.scrollY || window.pageYOffset || 0;
+      const docHeight = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+
+      if (progressFill) {
+        const pct = Math.max(0, Math.min(100, (scrollTop / docHeight) * 100));
+        progressFill.style.width = `${pct.toFixed(2)}%`;
+      }
+
+      revealVisibleNow();
+
+      const vh = window.innerHeight || 900;
+      if (!reducedMotion && !document.body.classList.contains('motion-paused')) {
+        for (const el of parallaxEls) {
+          const parent = el.closest('.chapter-opener');
+          if (!parent) continue;
+          const rect = parent.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) continue;
+          const factor = Number(el.dataset.parallax) || 0.18;
+          const centerOffset = rect.top + rect.height / 2 - vh / 2;
+          const deltaY = Math.max(-70, Math.min(70, centerOffset * factor));
+          el.style.transform = `translate3d(0, ${deltaY.toFixed(1)}px, 0)`;
+        }
+      }
+
+      const midpoint = vh * 0.42;
+      let activeId = sectionEls[0]?.id || 'top';
+      for (const { id, el } of sectionEls) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= midpoint) {
+          activeId = id;
+        }
+      }
+
+      railItems.forEach((item) => {
+        item.classList.toggle('is-active', item.dataset.railTarget === activeId);
+      });
+      navItems.forEach((item) => {
+        item.classList.toggle('is-active', item.dataset.navTarget === activeId);
+      });
+    }
+
+    function requestScrollTick() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    }
+
+    window.addEventListener('scroll', requestScrollTick, { passive: true });
+    window.addEventListener('resize', requestScrollTick, { passive: true });
+    updateScrollEffects();
+  }
+
   async function init() {
+    initScrollytelling();
     bindCase2Events();
     initCase3Deck();
     initCase4ReelPlayer();
