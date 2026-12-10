@@ -111,9 +111,9 @@
         ? allCriteria
         : allCriteria.filter((c) => c.tier === state.criteriaTier);
 
-    const rowHeight = 38;
+    const rowHeight = 40;
     const labelWidth = 305;
-    const rightPad = 110;
+    const rightPad = 120;
     const topPad = 14;
     const width = 920;
     const barAreaWidth = width - labelWidth - rightPad;
@@ -127,10 +127,41 @@
       'aria-label': 'Диаграмма распределения 12 критериев Open Genes',
     });
 
+    const defs = createSvgEl('defs');
+    const critGradients = [
+      { id: 'grad-crit-causation', stops: [['0%', '#0284C7'], ['65%', '#38BDF8'], ['100%', '#E0F2FE']] },
+      { id: 'grad-crit-association', stops: [['0%', '#6366F1'], ['65%', '#A5B4FC'], ['100%', '#FFFFFF']] },
+      { id: 'grad-crit-observation', stops: [['0%', '#475569'], ['100%', '#94A3B8']] },
+    ];
+    for (const cg of critGradients) {
+      const lg = createSvgEl('linearGradient', { id: cg.id, x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+      for (const [offset, color] of cg.stops) {
+        lg.appendChild(createSvgEl('stop', { offset, 'stop-color': color }));
+      }
+      defs.appendChild(lg);
+    }
+    svg.appendChild(defs);
+
+    // Subtle vertical gridlines
+    [0.25, 0.5, 0.75, 1].forEach((frac) => {
+      svg.appendChild(
+        createSvgEl('line', {
+          x1: labelWidth + barAreaWidth * frac,
+          y1: topPad,
+          x2: labelWidth + barAreaWidth * frac,
+          y2: height - 14,
+          stroke: 'rgba(186, 230, 253, 0.10)',
+          'stroke-width': '1',
+          'stroke-dasharray': '4 5',
+        })
+      );
+    });
+
     items.forEach((item, idx) => {
       const y = topPad + idx * rowHeight;
-      const barWidth = Math.max((item.count / maxCount) * barAreaWidth, 4);
-      const color = TIER_COLORS[item.tier] || TIER_COLORS.observation;
+      const barWidth = Math.max((item.count / maxCount) * barAreaWidth, 5);
+      const gradId = `url(#grad-crit-${item.tier || 'observation'})`;
+      const valColor = item.tier === 'causation' ? '#7DD3FC' : item.tier === 'association' ? '#E0E7FF' : '#93B4D1';
 
       const g = createSvgEl('g', {
         class: 'bar-row',
@@ -149,8 +180,8 @@
 
       const labelText = createSvgEl('text', {
         x: 10,
-        y: y + 21,
-        fill: '#E2E8F0',
+        y: y + 22,
+        fill: '#E0F2FE',
         'font-size': '13',
         'font-family': 'Inter, sans-serif',
       });
@@ -160,9 +191,9 @@
         x: labelWidth,
         y: y + 8,
         width: barAreaWidth,
-        height: 18,
-        rx: 5,
-        fill: 'rgba(148, 163, 184, 0.1)',
+        height: 19,
+        rx: 6,
+        fill: 'rgba(148, 163, 184, 0.11)',
       });
 
       const bar = createSvgEl('rect', {
@@ -170,16 +201,17 @@
         x: labelWidth,
         y: y + 8,
         width: barWidth,
-        height: 18,
-        rx: 5,
-        fill: color,
+        height: 19,
+        rx: 6,
+        fill: gradId,
       });
 
       const valText = createSvgEl('text', {
         x: labelWidth + barAreaWidth + 12,
-        y: y + 21,
-        fill: '#CBD5E1',
+        y: y + 22,
+        fill: valColor,
         'font-size': '12.5',
+        'font-weight': '600',
         'font-family': 'JetBrains Mono, monospace',
       });
       valText.textContent = `${formatInt(item.count)} (${formatPct(item.pct)})`;
@@ -217,6 +249,21 @@
     wrap.prepend(svg);
   }
 
+  const MECHANISM_GRADIENTS = [
+    ['#0284C7', '#38BDF8', '#7DD3FC'],
+    ['#4F46E5', '#818CF8', '#C7D2FE'],
+    ['#9333EA', '#C084FC', '#E9D5FF'],
+    ['#E11D48', '#FB7185', '#FDA4AF'],
+    ['#D97706', '#FBBF24', '#FDE68A'],
+    ['#0891B2', '#22D3EE', '#A5F3FC'],
+    ['#2563EB', '#60A5FA', '#BFDBFE'],
+    ['#C026D3', '#E879F9', '#F5D0FE'],
+    ['#EA580C', '#FB923C', '#FED7AA'],
+    ['#0D9488', '#2DD4BF', '#99F6E4'],
+    ['#6366F1', '#A5B4FC', '#E0E7FF'],
+    ['#64748B', '#CBD5E1', '#F8FAFC'],
+  ];
+
   function renderMechanismsChart() {
     const wrap = document.getElementById('chart-mechanisms-wrap');
     const tooltip = document.getElementById('chart-mechanisms-tooltip');
@@ -231,15 +278,14 @@
     const totalN = isMammalian
       ? state.data.summary.mammalianLifespanExtendCount
       : state.data.summary.totalGenes;
-    const barColor = isMammalian ? '#38BDF8' : '#BAE6FD';
 
     callout.innerHTML = isMammalian
       ? `<strong>Фокус на 78 генах продления жизни млекопитающих:</strong> путь <span class="mono">INS/IGF-1</span> занимает <strong>2-е место (15 генов · 19,2%)</strong>, рядом со старением межклеточного взаимодействия (19,2%), стерильным воспалением (12,8%) и нестабильностью ядерной ДНК (11,5%).`
       : `<strong>Что видно по всей базе (2 405 генов):</strong> с большим отрывом лидируют «транскрипционные изменения» (444 гена · 18,5%) за счёт массовых замеров экспрессии с возрастом, тогда как <span class="mono">INS/IGF-1</span> даже не попадает в топ-10.`;
 
-    const rowHeight = 36;
-    const labelWidth = 370;
-    const rightPad = 115;
+    const rowHeight = 38;
+    const labelWidth = 385;
+    const rightPad = 120;
     const topPad = 12;
     const width = 920;
     const barAreaWidth = width - labelWidth - rightPad;
@@ -253,9 +299,41 @@
       'aria-label': 'Диаграмма механизмов старения Open Genes',
     });
 
+    const defs = createSvgEl('defs');
+    items.forEach((_, idx) => {
+      const [from, to] = MECHANISM_GRADIENTS[idx % MECHANISM_GRADIENTS.length];
+      const lg = createSvgEl('linearGradient', {
+        id: `grad-mech-${idx}`,
+        x1: '0%',
+        y1: '0%',
+        x2: '100%',
+        y2: '0%',
+      });
+      lg.appendChild(createSvgEl('stop', { offset: '0%', 'stop-color': from }));
+      lg.appendChild(createSvgEl('stop', { offset: '100%', 'stop-color': to }));
+      defs.appendChild(lg);
+    });
+    svg.appendChild(defs);
+
+    // Subtle vertical dashed gridlines
+    [0.25, 0.5, 0.75, 1].forEach((frac) => {
+      svg.appendChild(
+        createSvgEl('line', {
+          x1: labelWidth + barAreaWidth * frac,
+          y1: topPad,
+          x2: labelWidth + barAreaWidth * frac,
+          y2: height - 12,
+          stroke: 'rgba(186, 230, 253, 0.10)',
+          'stroke-width': '1',
+          'stroke-dasharray': '4 5',
+        })
+      );
+    });
+
     items.forEach((item, idx) => {
       const y = topPad + idx * rowHeight;
-      const barWidth = Math.max((item.pct / maxPct) * barAreaWidth, 4);
+      const barWidth = Math.max((item.pct / maxPct) * barAreaWidth, 5);
+      const [, , labelColor] = MECHANISM_GRADIENTS[idx % MECHANISM_GRADIENTS.length];
 
       const g = createSvgEl('g', {
         class: 'bar-row',
@@ -272,11 +350,21 @@
         fill: 'transparent',
       });
 
-      const shortName = item.name.length > 44 ? `${item.name.slice(0, 42)}…` : item.name;
+      const rankText = createSvgEl('text', {
+        x: 8,
+        y: y + 21,
+        fill: labelColor,
+        'font-size': '11.5',
+        'font-weight': '700',
+        'font-family': 'JetBrains Mono, monospace',
+      });
+      rankText.textContent = String(idx + 1).padStart(2, '0');
+
+      const shortName = item.name.length > 41 ? `${item.name.slice(0, 39)}…` : item.name;
       const labelText = createSvgEl('text', {
-        x: 10,
-        y: y + 20,
-        fill: '#E2E8F0',
+        x: 34,
+        y: y + 21,
+        fill: '#F1F5F9',
         'font-size': '12.5',
         'font-family': 'Inter, sans-serif',
       });
@@ -286,9 +374,9 @@
         x: labelWidth,
         y: y + 7,
         width: barAreaWidth,
-        height: 18,
-        rx: 5,
-        fill: 'rgba(148, 163, 184, 0.1)',
+        height: 20,
+        rx: 6,
+        fill: 'rgba(148, 163, 184, 0.11)',
       });
 
       const bar = createSvgEl('rect', {
@@ -296,21 +384,22 @@
         x: labelWidth,
         y: y + 7,
         width: barWidth,
-        height: 18,
-        rx: 5,
-        fill: barColor,
+        height: 20,
+        rx: 6,
+        fill: `url(#grad-mech-${idx})`,
       });
 
       const valText = createSvgEl('text', {
         x: labelWidth + barAreaWidth + 12,
-        y: y + 20,
-        fill: '#CBD5E1',
+        y: y + 21,
+        fill: labelColor,
         'font-size': '12.5',
+        'font-weight': '600',
         'font-family': 'JetBrains Mono, monospace',
       });
       valText.textContent = `${formatPct(item.pct)} (${item.count})`;
 
-      g.append(bg, labelText, track, bar, valText);
+      g.append(bg, rankText, labelText, track, bar, valText);
 
       const showTip = (ev) => {
         tooltip.innerHTML = `
@@ -546,6 +635,64 @@
         }
       });
     });
+
+    // Interactive 3D hologram tilt + parallax + iridescent sheen
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      let holoRaf = 0;
+      let targetVars = null;
+
+      const applyHolo = () => {
+        holoRaf = 0;
+        if (!targetVars) return;
+        stageEl.style.setProperty('--rx', `${targetVars.rx.toFixed(2)}deg`);
+        stageEl.style.setProperty('--ry', `${targetVars.ry.toFixed(2)}deg`);
+        stageEl.style.setProperty('--mx', `${targetVars.mx.toFixed(1)}%`);
+        stageEl.style.setProperty('--my', `${targetVars.my.toFixed(1)}%`);
+        stageEl.style.setProperty('--img-x', `${targetVars.imgX.toFixed(1)}px`);
+        stageEl.style.setProperty('--img-y', `${targetVars.imgY.toFixed(1)}px`);
+        stageEl.style.setProperty('--svg-x', `${targetVars.svgX.toFixed(1)}px`);
+        stageEl.style.setProperty('--svg-y', `${targetVars.svgY.toFixed(1)}px`);
+      };
+
+      stageEl.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const rect = stageEl.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+        const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+        const nx = (xPct / 100) * 2 - 1;
+        const ny = (yPct / 100) * 2 - 1;
+
+        stageEl.classList.add('is-tilting');
+        targetVars = {
+          rx: -ny * 5.2,
+          ry: nx * 6.2,
+          mx: xPct,
+          my: yPct,
+          imgX: -nx * 10,
+          imgY: -ny * 7,
+          svgX: nx * 6,
+          svgY: ny * 4,
+        };
+        if (!holoRaf) holoRaf = requestAnimationFrame(applyHolo);
+      });
+
+      stageEl.addEventListener('pointerleave', () => {
+        stageEl.classList.remove('is-tilting');
+        targetVars = {
+          rx: 0,
+          ry: 0,
+          mx: 50,
+          my: 50,
+          imgX: 0,
+          imgY: 0,
+          svgX: 0,
+          svgY: 0,
+        };
+        if (!holoRaf) holoRaf = requestAnimationFrame(applyHolo);
+      });
+    }
   }
 
   // Case 03: NIA ITP 9-Slide Interactive Deck

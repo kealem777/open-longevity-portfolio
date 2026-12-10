@@ -426,7 +426,7 @@
             <div>
               <h3 id="infographic-title">Интерактивная 3-слойная схема: от AI-арта к фактчекнутой инфографике</h3>
               <p class="chart-caption">
-                Переключайте слои, чтобы увидеть, как строится повторяемый гибридный пайплайн, или кликните по узлам <span class="mono">01–04</span> на схеме для разбора биологии и границ доказательности.
+                Переключайте слои или кликайте по узлам <span class="mono">01–04</span>. <strong>Наведите курсор на схему</strong> для 3D-голограммы с параллаксом глубины.
               </p>
             </div>
             <div class="layer-pills" role="group" aria-label="Переключение слоёв инфографики">
@@ -436,12 +436,15 @@
             </div>
           </div>
 
-          <div class="infographic-stage" id="infographic-stage" data-layer="factcheck">
-            <img
-              src="./assets/senescence-mechanism.jpg"
-              alt="Трёхзонная 3D-микроскопия механизма сенесцентных клеток и сенолитиков: слева сенесцентная клетка с SASP, в центре связывание сенолитиков с путями выживания, справа апоптоз сенесцентной клетки в окружении здоровых клеток"
-              class="infographic-img"
-            />
+          <div class="holo-perspective-wrap">
+            <div class="infographic-stage" id="infographic-stage" data-layer="factcheck">
+              <img
+                src="./assets/senescence-mechanism.jpg"
+                alt="Трёхзонная 3D-микроскопия механизма сенесцентных клеток и сенолитиков: слева сенесцентная клетка с SASP, в центре связывание сенолитиков с путями выживания, справа апоптоз сенесцентной клетки в окружении здоровых клеток"
+                class="infographic-img"
+              />
+              <div class="holo-scanlines" aria-hidden="true"></div>
+              <div class="holo-sheen" aria-hidden="true"></div>
 
             <svg viewBox="0 0 1600 900" class="infographic-overlay" role="img" aria-label="Векторные научные выноски поверх иллюстрации">
               <defs>
@@ -524,6 +527,7 @@
                 <text x="1083" y="849" fill="#BAE6FD" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600">Люди (Hickson 2019, N=9): ↓ p16/p21, НЕ доказано продление ПЖ</text>
               </g>
             </svg>
+            </div>
           </div>
 
           <!-- 4-STAGE MECHANISM BREAKDOWN -->

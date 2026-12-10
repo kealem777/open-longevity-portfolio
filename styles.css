@@ -733,7 +733,11 @@ p {
 }
 
 .bar-row:hover .bar-bg {
-  fill: rgba(148, 163, 184, 0.1);
+  fill: rgba(186, 230, 253, 0.09);
+}
+
+.bar-row:hover .bar-fill {
+  filter: brightness(1.16) drop-shadow(0 0 8px rgba(125, 211, 252, 0.35));
 }
 
 .bar-fill {
@@ -1082,6 +1086,11 @@ p {
   gap: 8px;
 }
 
+.holo-perspective-wrap {
+  perspective: 1200px;
+  margin-bottom: 16px;
+}
+
 .infographic-stage {
   position: relative;
   width: 100%;
@@ -1089,8 +1098,22 @@ p {
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  background: #090d12;
-  margin-bottom: 16px;
+  background: #061220;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+.infographic-stage.is-tilting {
+  transition: transform 0.08s ease-out, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.infographic-stage:hover {
+  border-color: rgba(186, 230, 253, 0.78);
+  box-shadow:
+    0 22px 54px rgba(3, 10, 22, 0.72),
+    0 0 34px rgba(56, 189, 248, 0.26);
 }
 
 .infographic-img {
@@ -1098,6 +1121,76 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.04) translate3d(var(--img-x, 0px), var(--img-y, 0px), 0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.infographic-stage.is-tilting .infographic-img {
+  transition: transform 0.08s ease-out;
+}
+
+.holo-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(186, 230, 253, 0.06) 0px,
+      rgba(186, 230, 253, 0.06) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  transition: opacity 0.28s ease;
+}
+
+.holo-scanlines::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 32%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.16) 50%,
+    rgba(255, 255, 255, 0.22) 52%,
+    transparent 100%
+  );
+  animation: holoSweep 3.4s linear infinite;
+}
+
+@keyframes holoSweep {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.holo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(186, 230, 253, 0.34) 0%,
+    rgba(165, 180, 252, 0.15) 26%,
+    rgba(253, 230, 138, 0.10) 44%,
+    transparent 66%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.infographic-stage:hover .holo-scanlines,
+.infographic-stage:hover .holo-sheen {
+  opacity: 1;
 }
 
 .infographic-overlay {
@@ -1106,6 +1199,13 @@ p {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transform: translate3d(var(--svg-x, 0px), var(--svg-y, 0px), 0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.infographic-stage.is-tilting .infographic-overlay {
+  transition: transform 0.08s ease-out;
 }
 
 .infographic-overlay .layer-labels,
