@@ -2,9 +2,9 @@
   'use strict';
 
   const TIER_COLORS = {
-    causation: '#00F5A0',
-    association: '#00D9F5',
-    observation: '#7C8EA6',
+    causation: '#38BDF8',
+    association: '#F8FAFC',
+    observation: '#6483A3',
   };
 
   const TIER_LABELS = {
@@ -231,7 +231,7 @@
     const totalN = isMammalian
       ? state.data.summary.mammalianLifespanExtendCount
       : state.data.summary.totalGenes;
-    const barColor = isMammalian ? '#00F5A0' : '#00D9F5';
+    const barColor = isMammalian ? '#38BDF8' : '#BAE6FD';
 
     callout.innerHTML = isMammalian
       ? `<strong>Фокус на 78 генах продления жизни млекопитающих:</strong> путь <span class="mono">INS/IGF-1</span> занимает <strong>2-е место (15 генов · 19,2%)</strong>, рядом со старением межклеточного взаимодействия (19,2%), стерильным воспалением (12,8%) и нестабильностью ядерной ДНК (11,5%).`
@@ -576,21 +576,21 @@
 
       rows += `
         <text x="6" y="${y + 20}" fill="#E2E8F0" font-size="13" font-family="Inter, sans-serif" font-weight="600">${escapeHtml(d.name)}</text>
-        <rect x="${labelW}" y="${y + 3}" width="${barMaxW}" height="12" rx="4" fill="rgba(148,163,184,0.1)" />
-        <rect x="${labelW}" y="${y + 3}" width="${mW}" height="12" rx="4" fill="#00D9F5" />
-        <text x="${labelW + mW + 8}" y="${y + 13}" fill="#00D9F5" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="700">+${d.male}%</text>
-        <rect x="${labelW}" y="${y + 19}" width="${barMaxW}" height="12" rx="4" fill="rgba(148,163,184,0.1)" />
-        <rect x="${labelW}" y="${y + 19}" width="${fW}" height="12" rx="4" fill="${d.female > 0 ? '#F472B6' : '#64748B'}" />
-        <text x="${labelW + fW + 8}" y="${y + 29}" fill="${d.female > 0 ? '#F472B6' : '#94A3B8'}" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="700">${fLabel}</text>
+        <rect x="${labelW}" y="${y + 3}" width="${barMaxW}" height="12" rx="4" fill="rgba(186,230,253,0.12)" />
+        <rect x="${labelW}" y="${y + 3}" width="${mW}" height="12" rx="4" fill="#38BDF8" />
+        <text x="${labelW + mW + 8}" y="${y + 13}" fill="#BAE6FD" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="700">+${d.male}%</text>
+        <rect x="${labelW}" y="${y + 19}" width="${barMaxW}" height="12" rx="4" fill="rgba(186,230,253,0.12)" />
+        <rect x="${labelW}" y="${y + 19}" width="${fW}" height="12" rx="4" fill="${d.female > 0 ? '#FDE68A' : '#6483A3'}" />
+        <text x="${labelW + fW + 8}" y="${y + 29}" fill="${d.female > 0 ? '#FDE68A' : '#93B4D1'}" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="700">${fLabel}</text>
       `;
     });
 
     return `
       <svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;max-height:270px;display:block" role="img" aria-label="Сравнение продления жизни в программе NIA ITP: самцы против самок">
-        <circle cx="${labelW + 8}" cy="14" r="5" fill="#00D9F5" />
-        <text x="${labelW + 20}" y="18" fill="#CBD5E1" font-size="12" font-family="Inter, sans-serif">Самцы (медиана)</text>
-        <circle cx="${labelW + 175}" cy="14" r="5" fill="#F472B6" />
-        <text x="${labelW + 187}" y="18" fill="#CBD5E1" font-size="12" font-family="Inter, sans-serif">Самки (медиана; н/з — не значимо)</text>
+        <circle cx="${labelW + 8}" cy="14" r="5" fill="#38BDF8" />
+        <text x="${labelW + 20}" y="18" fill="#E0F2FE" font-size="12" font-family="Inter, sans-serif">Самцы (медиана)</text>
+        <circle cx="${labelW + 175}" cy="14" r="5" fill="#FDE68A" />
+        <text x="${labelW + 187}" y="18" fill="#E0F2FE" font-size="12" font-family="Inter, sans-serif">Самки (медиана; н/з — не значимо)</text>
         ${rows}
       </svg>
     `;
@@ -606,15 +606,15 @@
       bodyHtml: `
         <div class="slide-grid-3">
           <div class="slide-stat-box">
-            <div class="slide-stat-val" style="color:#00F5A0">UM-HET3</div>
+            <div class="slide-stat-val" style="color:#FFFFFF">UM-HET3</div>
             <div class="slide-stat-label">Генетически гетерогенные мыши вместо инбредных клонов</div>
           </div>
           <div class="slide-stat-box">
-            <div class="slide-stat-val" style="color:#00D9F5">3 центра</div>
+            <div class="slide-stat-val" style="color:#38BDF8">3 центра</div>
             <div class="slide-stat-label">Независимая параллельная проверка (JAX, Michigan, UT Health)</div>
           </div>
           <div class="slide-stat-box">
-            <div class="slide-stat-val" style="color:#F472B6">5 из 6</div>
+            <div class="slide-stat-val" style="color:#FDE68A">5 из 6</div>
             <div class="slide-stat-label">Топовых геропротекторов работают преимущественно или только у самцов</div>
           </div>
         </div>
@@ -638,8 +638,8 @@
               <li>Высокий риск случайного положительного эффекта</li>
             </ul>
           </div>
-          <div class="slide-stat-box" style="border-color:rgba(0,245,160,0.45)">
-            <div class="slide-stat-val" style="color:#00F5A0;font-size:1.35rem">Дизайн NIA ITP</div>
+          <div class="slide-stat-box" style="border-color:rgba(56,189,248,0.5)">
+            <div class="slide-stat-val" style="color:#38BDF8;font-size:1.35rem">Дизайн NIA ITP</div>
             <ul class="slide-list" style="margin-top:8px">
               <li>4-линейный гибрид <strong>UM-HET3</strong> (генетическое разнообразие)</li>
               <li>Одновременный тест в 3 штатах США с общим протоколом</li>
@@ -674,15 +674,15 @@
       bodyHtml: `
         <div class="slide-grid-3">
           <div class="slide-stat-box">
-            <div class="slide-stat-val" style="color:#00D9F5">+23%</div>
+            <div class="slide-stat-val" style="color:#38BDF8">+23%</div>
             <div class="slide-stat-label">Медианная жизнь у самцов (доза 42 ppm)</div>
           </div>
           <div class="slide-stat-box">
-            <div class="slide-stat-val" style="color:#F472B6">+26%</div>
+            <div class="slide-stat-val" style="color:#FDE68A">+26%</div>
             <div class="slide-stat-label">Медианная жизнь у самок (доза 42 ppm)</div>
           </div>
           <div class="slide-stat-box">
-            <div class="slide-stat-val" style="color:#00F5A0">mTOR</div>
+            <div class="slide-stat-val" style="color:#FFFFFF">mTOR</div>
             <div class="slide-stat-label">Активация аутофагии и снижение темпа клеточного роста</div>
           </div>
         </div>
@@ -699,7 +699,7 @@
       bodyHtml: `
         <div class="slide-grid-2">
           <div class="slide-stat-box">
-            <div class="slide-stat-val" style="color:#00F5A0">Акарбоза (1000 ppm)</div>
+            <div class="slide-stat-val" style="color:#38BDF8">Акарбоза (1000 ppm)</div>
             <ul class="slide-list" style="margin-top:8px">
               <li>Блокирует расщепление сложных углеводов в кишечнике</li>
               <li>Самцы: <strong>+22%</strong> к медианной жизни</li>
@@ -753,7 +753,7 @@
       bodyHtml: `
         <div class="slide-grid-2">
           <div class="slide-stat-box">
-            <div class="slide-stat-val" style="color:#00F5A0">+12% · Астаксантин</div>
+            <div class="slide-stat-val" style="color:#38BDF8">+12% · Астаксантин</div>
             <p class="slide-stat-label" style="margin-top:8px">Доза 4000 ppm: защита митохондрий и снижение окислительного стресса. Значимый эффект только у самцов (у самок — 0%).</p>
           </div>
           <div class="slide-stat-box">
@@ -920,9 +920,344 @@
     goToSlide(0);
   }
 
+  // Case 04: 9:16 Electrobiopunk Reels Motion Player & Storyboard
+  const CASE4_SCENES = [
+    {
+      id: 0,
+      num: '01',
+      timeLabel: '00:00 – 00:09',
+      startSec: 0,
+      endSec: 9,
+      title: 'Хук: старение как сбой чтения ДНК',
+      shortSub: 'Резервная копия молодости',
+      hudBadge: 'Nature · 2020 · Проблема',
+      subtitle: 'А что если старение — это не поломка ДНК, а царапины на диске, который ещё можно перечитать?',
+      imgSrc: './assets/reel-01-hook.jpg',
+      zoomStart: 1.02,
+      zoomEnd: 1.14,
+      panX: -12,
+      panY: -8,
+      voiceover: 'Представьте, что ваша ДНК — это идеальный музыкальный диск, а старение — лишь царапины эпигенетического шума сверху. Вопрос в том, сохранилась ли у клетки резервная копия молодости?',
+      klingPrompt: 'Slow macro dolly-in along translucent ice-blue DNA helix, subtle champagne-gold epigenetic tags pulsing softly, drifting white micro-bokeh dust, 24fps cinematic shallow DOF. Negative: no text, no distortion.',
+      factcheck: 'Гипотеза информационного шума старения: соматическая ДНК остаётся в основном сохранной, но профили метилирования и экспрессии сбиваются с возрастом (Lu et al., Nature, 2020).',
+    },
+    {
+      id: 1,
+      num: '02',
+      timeLabel: '00:09 – 00:20',
+      startSec: 9,
+      endSec: 20,
+      title: 'Механизм: 3 фактора OSK без c-Myc',
+      shortSub: 'Точечный откат без опухолей',
+      hudBadge: 'OSK: Oct4 · Sox2 · Klf4',
+      subtitle: 'Три фактора Яманаки (OSK) без онкогена c-Myc сбрасывают возрастные метки, не стирая память клетки.',
+      imgSrc: './assets/reel-02-osk.jpg',
+      zoomStart: 1.12,
+      zoomEnd: 1.0,
+      panX: 10,
+      panY: 12,
+      voiceover: 'Учёные взяли только три фактора Яманаки — Oct4, Sox2 и Klf4, убрав опасный c-Myc. Через управляемый AAV-вектор они запустили мягкий откат, не превращая нейроны обратно в стволовые клетки.',
+      klingPrompt: 'Three pearlescent-white protein complexes gently docking onto coiled ice-blue chromatin strand, releasing warm champagne light sparks as strand smoothly relaxes, smooth orbital camera drift.',
+      factcheck: 'Ключевое отличие безопасности: исключение c-Myc предотвратило образование тератом и потерю идентичности нейронов сетчатки у мышей (doi:10.1038/s41586-020-2975-4).',
+    },
+    {
+      id: 2,
+      num: '03',
+      timeLabel: '00:20 – 00:31',
+      startSec: 20,
+      endSec: 31,
+      title: 'Результат: регенерация нерва и зрение',
+      shortSub: 'Аксоны + ферменты TET1/TET2',
+      hudBadge: 'Мыши · Зависит от TET1/TET2',
+      subtitle: 'Повреждённый зрительный нерв мышей вновь пророс, а зрение при глаукоме восстановилось — при участии TET1 и TET2.',
+      imgSrc: './assets/reel-03-vision.jpg',
+      zoomStart: 1.0,
+      zoomEnd: 1.13,
+      panX: 0,
+      panY: -18,
+      voiceover: 'Результат на мышах: аксоны зрительного нерва снова пошли в рост, а потерянное из-за глаукомы и старости зрение вернулось. И без ферментов деметилирования TET1 и TET2 магия не работала.',
+      klingPrompt: 'Upward tilt along glowing translucent retinal ganglion neurons, crisp pure-white and sky-blue bioelectric light pulses traveling upward along regenerating axons, deep ocean-navy bokeh.',
+      factcheck: 'Обязательный молекулярный механизм: нокдаун ДНК-деметилаз TET1 или TET2 полностью блокировал омоложение паттернов метилирования и регенерацию аксонов.',
+    },
+    {
+      id: 3,
+      num: '04',
+      timeLabel: '00:31 – 00:40',
+      startSec: 31,
+      endSec: 40,
+      title: 'Честные границы и призыв к науке',
+      shortSub: 'Мыши ≠ Люди · Впереди клиника',
+      hudBadge: 'Мыши ≠ Люди · DOI Nature',
+      subtitle: 'Это не «таблетка бессмертия»: пока доказано на сетчатке мышей — но дверь в эпигенетическую медицину уже открыта.',
+      imgSrc: './assets/reel-04-lab.jpg',
+      zoomStart: 1.08,
+      zoomEnd: 1.01,
+      panX: -8,
+      panY: 8,
+      voiceover: 'Важный фактчек: пока это доказано только на нейронах сетчатки мышей, а не на всём теле человека. Но сам принцип доказан в Nature — и именно за такими подходами будущее биомедицины.',
+      klingPrompt: 'Clean slow push-in toward crystal borosilicate microfluidic chamber holding glowing pearlescent organoids, bright pure-white and soft sky-blue volumetric studio lighting, shallow DOF.',
+      factcheck: 'Прозрачная коммуникация в стиле Open Longevity: вдохновляющий научный сторителлинг без кликбейта и ложных обещаний клинической готовности.',
+    },
+  ];
+
+  function initCase4ReelPlayer() {
+    const canvas = document.getElementById('reel-canvas');
+    const storyboardList = document.getElementById('storyboard-list');
+    if (!canvas || !storyboardList) return;
+
+    const ctx = canvas.getContext('2d');
+    const playBtn = document.getElementById('reel-play-btn');
+    const restartBtn = document.getElementById('reel-restart-btn');
+    const exportBtn = document.getElementById('reel-export-btn');
+    const timerEl = document.getElementById('reel-timer');
+    const hudEl = document.getElementById('reel-hud-badge');
+    const subtitleEl = document.getElementById('reel-subtitles');
+    const voiceoverEl = document.getElementById('scene-voiceover');
+    const klingEl = document.getElementById('scene-kling');
+    const factcheckEl = document.getElementById('scene-factcheck');
+
+    const TOTAL_DURATION = 40;
+    const loadedImgs = new Map();
+    let playing = false;
+    let currentTime = 0;
+    let activeSceneIdx = 0;
+    let lastTs = 0;
+    let rafId = 0;
+
+    storyboardList.innerHTML = CASE4_SCENES.map(
+      (sc, idx) => `
+        <button type="button" class="scene-card${idx === 0 ? ' is-active' : ''}" data-scene-idx="${idx}" role="tab" aria-selected="${idx === 0}">
+          <div class="scene-card-top">
+            <span>Сцена ${sc.num}</span>
+            <span>${sc.timeLabel}</span>
+          </div>
+          <strong>${escapeHtml(sc.title)}</strong>
+          <span class="scene-sub">${escapeHtml(sc.shortSub)}</span>
+        </button>
+      `
+    ).join('');
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.min(TOTAL_DURATION, Math.floor(sec)));
+      return `00:${String(s).padStart(2, '0')} / 00:${TOTAL_DURATION}`;
+    }
+
+    function getSceneForTime(t) {
+      for (let i = CASE4_SCENES.length - 1; i >= 0; i -= 1) {
+        if (t >= CASE4_SCENES[i].startSec) return CASE4_SCENES[i];
+      }
+      return CASE4_SCENES[0];
+    }
+
+    function updateStoryboardUi(scene) {
+      activeSceneIdx = scene.id;
+      hudEl.textContent = scene.hudBadge;
+      subtitleEl.textContent = scene.subtitle;
+      voiceoverEl.textContent = scene.voiceover;
+      klingEl.textContent = scene.klingPrompt;
+      factcheckEl.textContent = scene.factcheck;
+
+      storyboardList.querySelectorAll('.scene-card').forEach((card, i) => {
+        const active = i === scene.id;
+        card.classList.toggle('is-active', active);
+        card.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function updateTimelineUi(t) {
+      timerEl.textContent = formatClock(t);
+      CASE4_SCENES.forEach((sc, i) => {
+        const fill = document.getElementById(`reel-seg-${i}`);
+        if (!fill) return;
+        const dur = sc.endSec - sc.startSec;
+        const pct = Math.max(0, Math.min(1, (t - sc.startSec) / dur)) * 100;
+        fill.style.width = `${pct}%`;
+      });
+    }
+
+    function drawReelFrame(t, includeBurnedHud = false) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const scene = getSceneForTime(t);
+      const dur = scene.endSec - scene.startSec;
+      const localProgress = Math.max(0, Math.min(1, (t - scene.startSec) / dur));
+
+      ctx.fillStyle = '#061220';
+      ctx.fillRect(0, 0, w, h);
+
+      const img = loadedImgs.get(scene.imgSrc);
+      if (img && img.complete && img.naturalWidth > 0) {
+        const zoom = scene.zoomStart + (scene.zoomEnd - scene.zoomStart) * localProgress;
+        const drawW = w * zoom;
+        const drawH = h * zoom;
+        const offsetX = (w - drawW) * 0.5 + scene.panX * localProgress;
+        const offsetY = (h - drawH) * 0.5 + scene.panY * localProgress;
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      }
+
+      // Subtle atmospheric top/bottom vignette for crisp subtitle legibility
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(6, 18, 32, 0.42)');
+      grad.addColorStop(0.22, 'rgba(6, 18, 32, 0.0)');
+      grad.addColorStop(0.72, 'rgba(6, 18, 32, 0.05)');
+      grad.addColorStop(1, 'rgba(6, 18, 32, 0.65)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle drifting sky-blue / white micro-dust inside player
+      for (let i = 0; i < 14; i += 1) {
+        const px = ((i * 97 + t * (12 + (i % 4) * 5)) % (w + 20)) - 10;
+        const py = h - ((i * 131 + t * (28 + (i % 5) * 9)) % (h + 20));
+        ctx.globalAlpha = 0.28 + 0.2 * Math.sin(t * 2 + i);
+        ctx.fillStyle = i % 5 === 0 ? '#FDE68A' : '#E0F2FE';
+        ctx.beginPath();
+        ctx.arc(px, py, 1.5 + (i % 3), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (includeBurnedHud) {
+        ctx.fillStyle = 'rgba(6, 18, 32, 0.82)';
+        ctx.fillRect(24, h - 150, w - 48, 108);
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.5)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(24, h - 150, w - 48, 108);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 21px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        const words = scene.subtitle.split(' ');
+        const mid = Math.ceil(words.length / 2);
+        ctx.fillText(words.slice(0, mid).join(' '), w / 2, h - 106);
+        ctx.fillText(words.slice(mid).join(' '), w / 2, h - 74);
+      }
+
+      if (scene.id !== activeSceneIdx) {
+        updateStoryboardUi(scene);
+      }
+      updateTimelineUi(t);
+    }
+
+    function tick(ts) {
+      if (!playing) {
+        rafId = 0;
+        return;
+      }
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
+      currentTime += dt;
+
+      if (currentTime >= TOTAL_DURATION) {
+        currentTime = 0;
+      }
+      drawReelFrame(currentTime);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function setPlaying(nextState) {
+      playing = nextState;
+      playBtn.textContent = playing ? '⏸ Пауза' : '▶ Смотреть (40 с)';
+      if (playing) {
+        lastTs = 0;
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function jumpToScene(idx) {
+      const sc = CASE4_SCENES[idx];
+      if (!sc) return;
+      currentTime = sc.startSec + 0.05;
+      updateStoryboardUi(sc);
+      drawReelFrame(currentTime);
+    }
+
+    // Preload all 4 vertical images
+    CASE4_SCENES.forEach((sc) => {
+      const img = new Image();
+      img.onload = () => {
+        if (sc.id === activeSceneIdx) drawReelFrame(currentTime);
+      };
+      img.src = sc.imgSrc;
+      loadedImgs.set(sc.imgSrc, img);
+    });
+
+    playBtn.addEventListener('click', () => setPlaying(!playing));
+    restartBtn.addEventListener('click', () => {
+      currentTime = 0;
+      updateStoryboardUi(CASE4_SCENES[0]);
+      drawReelFrame(0);
+      setPlaying(true);
+    });
+
+    storyboardList.addEventListener('click', (e) => {
+      const card = e.target.closest('.scene-card[data-scene-idx]');
+      if (!card) return;
+      jumpToScene(Number(card.dataset.sceneIdx));
+    });
+
+    document.getElementById('reel-timeline').addEventListener('click', (e) => {
+      const btn = e.target.closest('.reel-seg-btn[data-scene]');
+      if (!btn) return;
+      jumpToScene(Number(btn.dataset.scene));
+    });
+
+    // Optional browser-native .webm export of current scene (8 sec clip)
+    if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+      exportBtn.disabled = true;
+      exportBtn.title = 'Экспорт WebM не поддерживается этим браузером';
+    } else {
+      exportBtn.addEventListener('click', () => {
+        if (exportBtn.dataset.recording === '1') return;
+        exportBtn.dataset.recording = '1';
+        const prevText = exportBtn.textContent;
+        exportBtn.textContent = '⏺ Запись 6с...';
+
+        const stream = canvas.captureStream(30);
+        const chunks = [];
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `open-longevity-osk-scene-${activeSceneIdx + 1}.webm`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          exportBtn.dataset.recording = '0';
+          exportBtn.textContent = prevText;
+        };
+
+        const recStart = performance.now();
+        const baseT = CASE4_SCENES[activeSceneIdx].startSec;
+        function recLoop(now) {
+          const elapsedSec = (now - recStart) / 1000;
+          if (elapsedSec >= 6) {
+            recorder.stop();
+            drawReelFrame(currentTime, false);
+            return;
+          }
+          drawReelFrame(baseT + elapsedSec, true);
+          requestAnimationFrame(recLoop);
+        }
+        recorder.start();
+        requestAnimationFrame(recLoop);
+      });
+    }
+
+    updateStoryboardUi(CASE4_SCENES[0]);
+    drawReelFrame(0);
+  }
+
   async function init() {
     bindCase2Events();
     initCase3Deck();
+    initCase4ReelPlayer();
     try {
       state.data = await loadData();
       renderMetaAndKpis(state.data);
