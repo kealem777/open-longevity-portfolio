@@ -93,7 +93,7 @@
               <span class="status-badge status-ready">Готово · Видео 9:16</span>
             </div>
             <h2>Наука → Короткое видео</h2>
-            <p>40-сек Reels в духе Electrobiopunk по статье Nature (OSK): живой плеер, Kling AI промпты и озвучка.</p>
+            <p>3 клипа 1080p со звуком (Google Flow): эпигенетический откат зрения (OSK) по статье Nature 2020.</p>
           </a>
         </div>
       </div>
@@ -798,11 +798,11 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
           <div class="case-title-wrap">
             <div class="case-kicker">
               <span class="pill pill-emerald">Кейс 04 · Видео 9:16 (Electrobiopunk)</span>
-              <span class="pill pill-cyan">40 сек · Раскадровка + Плеер</span>
+              <span class="pill pill-cyan">1080p со звуком · Google Flow</span>
             </div>
             <h2>Эпигенетический откат зрения (OSK): научный Reels по статье Nature</h2>
             <p class="case-subtitle">
-              Как превратить исследование Гарвардской медицинской школы (Lu et al., <em>Nature</em>, 2020) в вирусный, но научно честный вертикальный ролик: 4 фотореалистичных 3D-кадра, анимированный плеер с кинетическими субтитрами, промпты для Kling AI и озвучка ElevenLabs.
+              Как превратить исследование Гарвардской медицинской школы (Lu et al., <em>Nature</em>, 2020) в вирусный, но научно честный вертикальный ролик: 3 готовые 1080p-сцены со звуком и русской озвучкой из <strong>Google Flow</strong>, единый плейлист-плеер, промпты и фактчекинг.
             </p>
           </div>
           <aside class="meta-card" aria-label="Первоисточник Кейса 04">
@@ -815,71 +815,71 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
               <span class="meta-val mono">OSK (Oct4, Sox2, Klf4) без c-Myc</span>
             </div>
             <div class="meta-row">
-              <span class="meta-key">Движок</span>
-              <span class="meta-val mono">Nano Banana 3 → Kling AI → ElevenLabs</span>
+              <span class="meta-key">Пайплайн</span>
+              <span class="meta-val mono">Nano Banana 3 → Google Flow (Veo 3) · Звук RU</span>
             </div>
             <div class="meta-row">
               <span class="meta-key">Хронометраж</span>
-              <span class="meta-val mono">40 сек · 4 сцены (9:16)</span>
+              <span class="meta-val mono">3 клипа 1080p · 9:16 со звуком</span>
             </div>
           </aside>
         </div>
 
         <div class="case4-studio">
-          <!-- LEFT: PLAYABLE 9:16 MOTION PLAYER -->
+          <!-- LEFT: REAL 3-CLIP 9:16 VIDEO PLAYLIST PLAYER -->
           <div class="reel-player-card">
             <div class="reel-frame" id="reel-frame">
-              <canvas id="reel-canvas" width="540" height="960" class="reel-canvas" aria-label="Интерактивный плеер вертикального научного ролика 9:16"></canvas>
+              <video id="reel-video" class="reel-video" playsinline preload="metadata" poster="./assets/reel-01-hook.jpg"></video>
+              <button type="button" class="reel-big-play" id="reel-big-play" aria-label="Запустить видео со звуком">▶</button>
               <div class="reel-hud-top">
-                <span class="reel-hud-badge" id="reel-hud-badge">Nature · 2020</span>
-                <span class="reel-timer" id="reel-timer">00:00 / 00:40</span>
+                <span class="reel-hud-badge" id="reel-hud-badge">Nature · 2020 · Клип 1/3</span>
+                <span class="reel-timer" id="reel-timer">00:00 / 00:15</span>
               </div>
-              <div class="reel-subtitles" id="reel-subtitles">Нажмите ▶ Смотреть, чтобы запустить 40-сек моушн-ролик</div>
+              <div class="reel-subtitles" id="reel-subtitles">Нажмите ▶, чтобы запустить видео со звуком</div>
             </div>
 
-            <div class="reel-timeline" id="reel-timeline" role="group" aria-label="Таймлайн 4 сцен ролика">
-              <button type="button" class="reel-seg-btn" data-scene="0" title="Сцена 01: Хук (00:00–00:09)">
+            <div class="reel-timeline" id="reel-timeline" role="group" aria-label="Таймлайн 3 клипов ролика">
+              <button type="button" class="reel-seg-btn" data-scene="0" title="Клип 01: Хук (Царапины на диске ДНК)">
                 <span class="reel-seg-fill" id="reel-seg-0"></span>
               </button>
-              <button type="button" class="reel-seg-btn" data-scene="1" title="Сцена 02: Механизм OSK (00:09–00:20)">
+              <button type="button" class="reel-seg-btn" data-scene="1" title="Клип 02: 3 фактора OSK без c-Myc и возврат зрения">
                 <span class="reel-seg-fill" id="reel-seg-1"></span>
               </button>
-              <button type="button" class="reel-seg-btn" data-scene="2" title="Сцена 03: Данные Nature (00:20–00:31)">
+              <button type="button" class="reel-seg-btn" data-scene="2" title="Клип 03: TET1/TET2 и граница мыши ≠ люди">
                 <span class="reel-seg-fill" id="reel-seg-2"></span>
-              </button>
-              <button type="button" class="reel-seg-btn" data-scene="3" title="Сцена 04: Фактчек и финал (00:31–00:40)">
-                <span class="reel-seg-fill" id="reel-seg-3"></span>
               </button>
             </div>
 
             <div class="reel-controls">
               <div class="reel-controls-left">
-                <button type="button" class="btn-accent" id="reel-play-btn">▶ Смотреть (40 с)</button>
+                <button type="button" class="btn-accent" id="reel-play-btn">▶ Смотреть со звуком</button>
                 <button type="button" class="btn-secondary" id="reel-restart-btn" title="Сначала">↺</button>
+                <button type="button" class="btn-secondary" id="reel-mute-btn" title="Включить / выключить звук">🔊</button>
+                <button type="button" class="btn-secondary is-active" id="reel-cc-btn" title="Показать / скрыть субтитры">CC</button>
               </div>
-              <button type="button" class="btn-secondary" id="reel-export-btn" title="Записать текущую сцену/ролик в WebM">⬇ .webm</button>
+              <a class="btn-secondary" id="reel-download-btn" href="./assets/video-01-hook.mp4" download="open-longevity-clip-1.mp4" title="Скачать текущий клип MP4">⬇ MP4</a>
             </div>
           </div>
 
-          <!-- RIGHT: STORYBOARD & KLING / ELEVENLABS SHEET -->
+          <!-- RIGHT: STORYBOARD & GOOGLE FLOW SHEET -->
           <div class="panel storyboard-panel">
             <div class="panel-header" style="margin-bottom:0">
-              <span class="badge-tag badge-emerald">Режиссёрский лист · 4 сцены</span>
-              <span class="mono panel-meta">Синхронизировано с плеером</span>
+              <span class="badge-tag badge-emerald">Режиссёрский лист · 3 клипа (Google Flow / Veo 3)</span>
+              <span class="mono panel-meta">Автопереключение плейлиста</span>
             </div>
             <p class="panel-desc" style="margin-bottom:0">
-              Выберите любую сцену ниже, чтобы переключить кадр в плеере и посмотреть точный текст диктора для ElevenLabs, промпт камеры для Kling AI и фактчек-привязку к статье <em>Nature</em>.
+              Все 3 видео воспроизводятся подряд автоматически со звуком. Нажмите на любой клип ниже, чтобы сразу переключиться на него и посмотреть точный текст диктора, промпт для Google Flow и фактчек по <em>Nature</em>.
             </p>
 
-            <div class="storyboard-list" id="storyboard-list" role="tablist" aria-label="Сцены ролика 1–4"></div>
+            <div class="storyboard-list" id="storyboard-list" role="tablist" aria-label="Клипы ролика 1–3"></div>
 
             <div class="scene-detail-box" id="scene-detail-box" aria-live="polite">
               <div class="prod-block">
-                <span class="prod-label">Озвучка диктора (ElevenLabs)</span>
+                <span class="prod-label">Озвучка диктора (RU)</span>
                 <p id="scene-voiceover"></p>
               </div>
               <div class="prod-block">
-                <span class="prod-label">Движение в Kling AI (Image-to-Video)</span>
+                <span class="prod-label">Промпт Google Flow (Frames to Video + звук)</span>
                 <p id="scene-kling"></p>
               </div>
               <div class="prod-block prod-block-full">

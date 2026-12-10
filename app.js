@@ -1067,95 +1067,63 @@
     goToSlide(0);
   }
 
-  // Case 04: 9:16 Electrobiopunk Reels Motion Player & Storyboard
+  // Case 04: Real 3-Clip 1080p Video Playlist (Google Flow / Veo 3)
   const CASE4_SCENES = [
     {
       id: 0,
       num: '01',
-      timeLabel: '00:00 – 00:09',
-      startSec: 0,
-      endSec: 9,
-      title: 'Хук: старение как сбой чтения ДНК',
-      shortSub: 'Резервная копия молодости',
-      hudBadge: 'Nature · 2020 · Проблема',
-      subtitle: 'А что если старение — это не поломка ДНК, а царапины на диске, который ещё можно перечитать?',
-      imgSrc: './assets/reel-01-hook.jpg',
-      zoomStart: 1.02,
-      zoomEnd: 1.14,
-      panX: -12,
-      panY: -8,
-      voiceover: 'Представьте, что ваша ДНК — это идеальный музыкальный диск, а старение — лишь царапины эпигенетического шума сверху. Вопрос в том, сохранилась ли у клетки резервная копия молодости?',
-      klingPrompt: 'Slow macro dolly-in along translucent ice-blue DNA helix, subtle champagne-gold epigenetic tags pulsing softly, drifting white micro-bokeh dust, 24fps cinematic shallow DOF. Negative: no text, no distortion.',
-      factcheck: 'Гипотеза информационного шума старения: соматическая ДНК остаётся в основном сохранной, но профили метилирования и экспрессии сбиваются с возрастом (Lu et al., Nature, 2020).',
+      timeLabel: 'Клип 1 / 3 · Хук',
+      title: 'Царапины на диске ДНК: резервная копия молодости',
+      shortSub: 'Гипотеза эпигенетического шума старения',
+      hudBadge: 'Nature · 2020 · Клип 1/3',
+      subtitle: 'Старение — не поломка самой ДНК, а царапины эпигенетического шума. Осталась ли у клетки резервная копия молодости?',
+      videoSrc: './assets/video-01-hook.mp4',
+      posterSrc: './assets/reel-01-hook.jpg',
+      voiceover: 'Что если старение — это не поломка самой ДНК, а просто царапины эпигенетического шума поверх диска? Учёные из Гарварда проверили дерзкую гипотезу: сохранилась ли внутри старых клеток резервная копия молодости?',
+      klingPrompt: 'Frames to Video (9:16) по reel-01-hook.jpg: плавный макро-пролёт вдоль прозрачной голубой и белой двойной спирали ДНК, пульсация золотистых эпигенетических меток + уверенная русская озвучка.',
+      factcheck: 'Информационная теория старения: последовательность ДНК в старых нейронах во многом сохранна, но сбивается паттерн метилирования и чтения генов (Lu et al., Nature, 2020).',
     },
     {
       id: 1,
       num: '02',
-      timeLabel: '00:09 – 00:20',
-      startSec: 9,
-      endSec: 20,
-      title: 'Механизм: 3 фактора OSK без c-Myc',
-      shortSub: 'Точечный откат без опухолей',
-      hudBadge: 'OSK: Oct4 · Sox2 · Klf4',
-      subtitle: 'Три фактора Яманаки (OSK) без онкогена c-Myc сбрасывают возрастные метки, не стирая память клетки.',
-      imgSrc: './assets/reel-02-osk.jpg',
-      zoomStart: 1.12,
-      zoomEnd: 1.0,
-      panX: 10,
-      panY: 12,
-      voiceover: 'Учёные взяли только три фактора Яманаки — Oct4, Sox2 и Klf4, убрав опасный c-Myc. Через управляемый AAV-вектор они запустили мягкий откат, не превращая нейроны обратно в стволовые клетки.',
-      klingPrompt: 'Three pearlescent-white protein complexes gently docking onto coiled ice-blue chromatin strand, releasing warm champagne light sparks as strand smoothly relaxes, smooth orbital camera drift.',
+      timeLabel: 'Клип 2 / 3 · Прорыв',
+      title: '3 фактора OSK без c-Myc и восстановление зрения',
+      shortSub: 'Oct4, Sox2, Klf4 → рост зрительного нерва',
+      hudBadge: 'OSK без c-Myc · Клип 2/3',
+      subtitle: 'Учёные взяли 3 фактора Яманаки (Oct4, Sox2, Klf4) без онкогена c-Myc: возрастные метки откатились, и зрение мышей вернулось.',
+      videoSrc: './assets/video-02-osk.mp4',
+      posterSrc: './assets/reel-02-osk.jpg',
+      voiceover: 'Они ввели в сетчатку мышей три фактора Яманаки — Oct4, Sox2 и Klf4, специально убрав опасный онкоген c-Myc. Клетки откатили возрастные метки без опухолей: повреждённый зрительный нерв пророс заново, и зрение вернулось.',
+      klingPrompt: 'Frames to Video (9:16) по reel-02-osk.jpg: три кристальных белковых комплекса стыкуются с хроматином и расплетают его с золотистыми искрами, переход к регенерирующим аксонам + диктор RU.',
       factcheck: 'Ключевое отличие безопасности: исключение c-Myc предотвратило образование тератом и потерю идентичности нейронов сетчатки у мышей (doi:10.1038/s41586-020-2975-4).',
     },
     {
       id: 2,
       num: '03',
-      timeLabel: '00:20 – 00:31',
-      startSec: 20,
-      endSec: 31,
-      title: 'Результат: регенерация нерва и зрение',
-      shortSub: 'Аксоны + ферменты TET1/TET2',
-      hudBadge: 'Мыши · Зависит от TET1/TET2',
-      subtitle: 'Повреждённый зрительный нерв мышей вновь пророс, а зрение при глаукоме восстановилось — при участии TET1 и TET2.',
-      imgSrc: './assets/reel-03-vision.jpg',
-      zoomStart: 1.0,
-      zoomEnd: 1.13,
-      panX: 0,
-      panY: -18,
-      voiceover: 'Результат на мышах: аксоны зрительного нерва снова пошли в рост, а потерянное из-за глаукомы и старости зрение вернулось. И без ферментов деметилирования TET1 и TET2 магия не работала.',
-      klingPrompt: 'Upward tilt along glowing translucent retinal ganglion neurons, crisp pure-white and sky-blue bioelectric light pulses traveling upward along regenerating axons, deep ocean-navy bokeh.',
-      factcheck: 'Обязательный молекулярный механизм: нокдаун ДНК-деметилаз TET1 или TET2 полностью блокировал омоложение паттернов метилирования и регенерацию аксонов.',
-    },
-    {
-      id: 3,
-      num: '04',
-      timeLabel: '00:31 – 00:40',
-      startSec: 31,
-      endSec: 40,
-      title: 'Честные границы и призыв к науке',
-      shortSub: 'Мыши ≠ Люди · Впереди клиника',
-      hudBadge: 'Мыши ≠ Люди · DOI Nature',
-      subtitle: 'Это не «таблетка бессмертия»: пока доказано на сетчатке мышей — но дверь в эпигенетическую медицину уже открыта.',
-      imgSrc: './assets/reel-04-lab.jpg',
-      zoomStart: 1.08,
-      zoomEnd: 1.01,
-      panX: -8,
-      panY: 8,
-      voiceover: 'Важный фактчек: пока это доказано только на нейронах сетчатки мышей, а не на всём теле человека. Но сам принцип доказан в Nature — и именно за такими подходами будущее биомедицины.',
-      klingPrompt: 'Clean slow push-in toward crystal borosilicate microfluidic chamber holding glowing pearlescent organoids, bright pure-white and soft sky-blue volumetric studio lighting, shallow DOF.',
-      factcheck: 'Прозрачная коммуникация в стиле Open Longevity: вдохновляющий научный сторителлинг без кликбейта и ложных обещаний клинической готовности.',
+      timeLabel: 'Клип 3 / 3 · Фактчек',
+      title: 'Ферменты TET1/TET2 и граница «мыши ≠ люди»',
+      shortSub: 'Честные научные рамки без кликбейта',
+      hudBadge: 'TET1/TET2 · Клип 3/3',
+      subtitle: 'Без ферментов TET1 и TET2 откат не работает. Фактчек: пока доказано лишь на мышах — но дверь в эпигенетику открыта.',
+      videoSrc: './assets/video-03-factcheck.mp4',
+      posterSrc: './assets/reel-04-lab.jpg',
+      voiceover: 'Главный секрет сработал только при участии ферментов TET1 и TET2, которые буквально стирают возрастной шум. Важный фактчек: пока это доказано лишь на мышах — но дверь в эпигенетическую медицину уже открыта.',
+      klingPrompt: 'Frames to Video (9:16) по reel-04-lab.jpg: медленный наезд камеры на стеклянную микрофлюидную камеру с парящими жемчужными сфероидами в чистом белом и голубом свете + диктор RU.',
+      factcheck: 'Обязательное условие результата: нокдаун деметилаз TET1 или TET2 полностью блокировал омоложение метилома и рост аксонов. Клинические испытания на людях — следующий шаг.',
     },
   ];
 
   function initCase4ReelPlayer() {
-    const canvas = document.getElementById('reel-canvas');
+    const video = document.getElementById('reel-video');
     const storyboardList = document.getElementById('storyboard-list');
-    if (!canvas || !storyboardList) return;
+    if (!video || !storyboardList) return;
 
-    const ctx = canvas.getContext('2d');
+    const bigPlayBtn = document.getElementById('reel-big-play');
     const playBtn = document.getElementById('reel-play-btn');
     const restartBtn = document.getElementById('reel-restart-btn');
-    const exportBtn = document.getElementById('reel-export-btn');
+    const muteBtn = document.getElementById('reel-mute-btn');
+    const ccBtn = document.getElementById('reel-cc-btn');
+    const downloadBtn = document.getElementById('reel-download-btn');
     const timerEl = document.getElementById('reel-timer');
     const hudEl = document.getElementById('reel-hud-badge');
     const subtitleEl = document.getElementById('reel-subtitles');
@@ -1163,19 +1131,13 @@
     const klingEl = document.getElementById('scene-kling');
     const factcheckEl = document.getElementById('scene-factcheck');
 
-    const TOTAL_DURATION = 40;
-    const loadedImgs = new Map();
-    let playing = false;
-    let currentTime = 0;
     let activeSceneIdx = 0;
-    let lastTs = 0;
-    let rafId = 0;
 
     storyboardList.innerHTML = CASE4_SCENES.map(
       (sc, idx) => `
         <button type="button" class="scene-card${idx === 0 ? ' is-active' : ''}" data-scene-idx="${idx}" role="tab" aria-selected="${idx === 0}">
           <div class="scene-card-top">
-            <span>Сцена ${sc.num}</span>
+            <span>Клип ${sc.num} / 03</span>
             <span>${sc.timeLabel}</span>
           </div>
           <strong>${escapeHtml(sc.title)}</strong>
@@ -1184,221 +1146,120 @@
       `
     ).join('');
 
-    function formatClock(sec) {
-      const s = Math.max(0, Math.min(TOTAL_DURATION, Math.floor(sec)));
-      return `00:${String(s).padStart(2, '0')} / 00:${TOTAL_DURATION}`;
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return `00:${String(s).padStart(2, '0')}`;
     }
 
-    function getSceneForTime(t) {
-      for (let i = CASE4_SCENES.length - 1; i >= 0; i -= 1) {
-        if (t >= CASE4_SCENES[i].startSec) return CASE4_SCENES[i];
-      }
-      return CASE4_SCENES[0];
+    function updateTimelineBars() {
+      const dur = video.duration && Number.isFinite(video.duration) ? video.duration : 1;
+      const cur = video.currentTime || 0;
+      timerEl.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
+
+      CASE4_SCENES.forEach((_, i) => {
+        const fill = document.getElementById(`reel-seg-${i}`);
+        if (!fill) return;
+        if (i < activeSceneIdx) fill.style.width = '100%';
+        else if (i > activeSceneIdx) fill.style.width = '0%';
+        else fill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+      });
     }
 
-    function updateStoryboardUi(scene) {
-      activeSceneIdx = scene.id;
+    function syncSceneUi(idx) {
+      const scene = CASE4_SCENES[idx];
+      if (!scene) return;
+      activeSceneIdx = idx;
       hudEl.textContent = scene.hudBadge;
       subtitleEl.textContent = scene.subtitle;
       voiceoverEl.textContent = scene.voiceover;
       klingEl.textContent = scene.klingPrompt;
       factcheckEl.textContent = scene.factcheck;
 
+      if (downloadBtn) {
+        downloadBtn.href = scene.videoSrc;
+        downloadBtn.download = `open-longevity-clip-${idx + 1}.mp4`;
+      }
+
       storyboardList.querySelectorAll('.scene-card').forEach((card, i) => {
-        const active = i === scene.id;
+        const active = i === idx;
         card.classList.toggle('is-active', active);
         card.setAttribute('aria-selected', String(active));
       });
     }
 
-    function updateTimelineUi(t) {
-      timerEl.textContent = formatClock(t);
-      CASE4_SCENES.forEach((sc, i) => {
-        const fill = document.getElementById(`reel-seg-${i}`);
-        if (!fill) return;
-        const dur = sc.endSec - sc.startSec;
-        const pct = Math.max(0, Math.min(1, (t - sc.startSec) / dur)) * 100;
-        fill.style.width = `${pct}%`;
-      });
-    }
-
-    function drawReelFrame(t, includeBurnedHud = false) {
-      const w = canvas.width;
-      const h = canvas.height;
-      const scene = getSceneForTime(t);
-      const dur = scene.endSec - scene.startSec;
-      const localProgress = Math.max(0, Math.min(1, (t - scene.startSec) / dur));
-
-      ctx.fillStyle = '#061220';
-      ctx.fillRect(0, 0, w, h);
-
-      const img = loadedImgs.get(scene.imgSrc);
-      if (img && img.complete && img.naturalWidth > 0) {
-        const zoom = scene.zoomStart + (scene.zoomEnd - scene.zoomStart) * localProgress;
-        const drawW = w * zoom;
-        const drawH = h * zoom;
-        const offsetX = (w - drawW) * 0.5 + scene.panX * localProgress;
-        const offsetY = (h - drawH) * 0.5 + scene.panY * localProgress;
-        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-      }
-
-      // Subtle atmospheric top/bottom vignette for crisp subtitle legibility
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, 'rgba(6, 18, 32, 0.42)');
-      grad.addColorStop(0.22, 'rgba(6, 18, 32, 0.0)');
-      grad.addColorStop(0.72, 'rgba(6, 18, 32, 0.05)');
-      grad.addColorStop(1, 'rgba(6, 18, 32, 0.65)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle drifting sky-blue / white micro-dust inside player
-      for (let i = 0; i < 14; i += 1) {
-        const px = ((i * 97 + t * (12 + (i % 4) * 5)) % (w + 20)) - 10;
-        const py = h - ((i * 131 + t * (28 + (i % 5) * 9)) % (h + 20));
-        ctx.globalAlpha = 0.28 + 0.2 * Math.sin(t * 2 + i);
-        ctx.fillStyle = i % 5 === 0 ? '#FDE68A' : '#E0F2FE';
-        ctx.beginPath();
-        ctx.arc(px, py, 1.5 + (i % 3), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      if (includeBurnedHud) {
-        ctx.fillStyle = 'rgba(6, 18, 32, 0.82)';
-        ctx.fillRect(24, h - 150, w - 48, 108);
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.5)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(24, h - 150, w - 48, 108);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 21px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        const words = scene.subtitle.split(' ');
-        const mid = Math.ceil(words.length / 2);
-        ctx.fillText(words.slice(0, mid).join(' '), w / 2, h - 106);
-        ctx.fillText(words.slice(mid).join(' '), w / 2, h - 74);
-      }
-
-      if (scene.id !== activeSceneIdx) {
-        updateStoryboardUi(scene);
-      }
-      updateTimelineUi(t);
-    }
-
-    function tick(ts) {
-      if (!playing) {
-        rafId = 0;
-        return;
-      }
-      if (!lastTs) lastTs = ts;
-      const dt = Math.min((ts - lastTs) / 1000, 0.05);
-      lastTs = ts;
-      currentTime += dt;
-
-      if (currentTime >= TOTAL_DURATION) {
-        currentTime = 0;
-      }
-      drawReelFrame(currentTime);
-      rafId = requestAnimationFrame(tick);
-    }
-
-    function setPlaying(nextState) {
-      playing = nextState;
-      playBtn.textContent = playing ? '⏸ Пауза' : '▶ Смотреть (40 с)';
-      if (playing) {
-        lastTs = 0;
-        if (!rafId) rafId = requestAnimationFrame(tick);
-      } else if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
+    function loadClip(idx, autoplay = false) {
+      const scene = CASE4_SCENES[idx];
+      if (!scene) return;
+      syncSceneUi(idx);
+      video.poster = scene.posterSrc;
+      video.src = scene.videoSrc;
+      video.load();
+      updateTimelineBars();
+      if (autoplay) {
+        video.play().catch(() => {});
       }
     }
 
-    function jumpToScene(idx) {
-      const sc = CASE4_SCENES[idx];
-      if (!sc) return;
-      currentTime = sc.startSec + 0.05;
-      updateStoryboardUi(sc);
-      drawReelFrame(currentTime);
+    function togglePlay() {
+      if (video.paused || video.ended) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
     }
 
-    // Preload all 4 vertical images
-    CASE4_SCENES.forEach((sc) => {
-      const img = new Image();
-      img.onload = () => {
-        if (sc.id === activeSceneIdx) drawReelFrame(currentTime);
-      };
-      img.src = sc.imgSrc;
-      loadedImgs.set(sc.imgSrc, img);
+    video.addEventListener('play', () => {
+      playBtn.textContent = '⏸ Пауза';
+      bigPlayBtn.classList.add('is-hidden');
     });
 
-    playBtn.addEventListener('click', () => setPlaying(!playing));
+    video.addEventListener('pause', () => {
+      playBtn.textContent = '▶ Смотреть со звуком';
+      bigPlayBtn.classList.remove('is-hidden');
+    });
+
+    video.addEventListener('loadedmetadata', updateTimelineBars);
+    video.addEventListener('timeupdate', updateTimelineBars);
+
+    video.addEventListener('ended', () => {
+      if (activeSceneIdx < CASE4_SCENES.length - 1) {
+        loadClip(activeSceneIdx + 1, true);
+      } else {
+        loadClip(0, false);
+      }
+    });
+
+    bigPlayBtn.addEventListener('click', togglePlay);
+    playBtn.addEventListener('click', togglePlay);
+    video.addEventListener('click', togglePlay);
+
     restartBtn.addEventListener('click', () => {
-      currentTime = 0;
-      updateStoryboardUi(CASE4_SCENES[0]);
-      drawReelFrame(0);
-      setPlaying(true);
+      loadClip(0, true);
+    });
+
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? '🔇' : '🔊';
+    });
+
+    ccBtn.addEventListener('click', () => {
+      const hidden = subtitleEl.classList.toggle('is-hidden');
+      ccBtn.classList.toggle('is-active', !hidden);
     });
 
     storyboardList.addEventListener('click', (e) => {
       const card = e.target.closest('.scene-card[data-scene-idx]');
       if (!card) return;
-      jumpToScene(Number(card.dataset.sceneIdx));
+      loadClip(Number(card.dataset.sceneIdx), true);
     });
 
     document.getElementById('reel-timeline').addEventListener('click', (e) => {
       const btn = e.target.closest('.reel-seg-btn[data-scene]');
       if (!btn) return;
-      jumpToScene(Number(btn.dataset.scene));
+      loadClip(Number(btn.dataset.scene), true);
     });
 
-    // Optional browser-native .webm export of current scene (8 sec clip)
-    if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-      exportBtn.disabled = true;
-      exportBtn.title = 'Экспорт WebM не поддерживается этим браузером';
-    } else {
-      exportBtn.addEventListener('click', () => {
-        if (exportBtn.dataset.recording === '1') return;
-        exportBtn.dataset.recording = '1';
-        const prevText = exportBtn.textContent;
-        exportBtn.textContent = '⏺ Запись 6с...';
-
-        const stream = canvas.captureStream(30);
-        const chunks = [];
-        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-        recorder.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-        };
-        recorder.onstop = () => {
-          const blob = new Blob(chunks, { type: 'video/webm' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `open-longevity-osk-scene-${activeSceneIdx + 1}.webm`;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          exportBtn.dataset.recording = '0';
-          exportBtn.textContent = prevText;
-        };
-
-        const recStart = performance.now();
-        const baseT = CASE4_SCENES[activeSceneIdx].startSec;
-        function recLoop(now) {
-          const elapsedSec = (now - recStart) / 1000;
-          if (elapsedSec >= 6) {
-            recorder.stop();
-            drawReelFrame(currentTime, false);
-            return;
-          }
-          drawReelFrame(baseT + elapsedSec, true);
-          requestAnimationFrame(recLoop);
-        }
-        recorder.start();
-        requestAnimationFrame(recLoop);
-      });
-    }
-
-    updateStoryboardUi(CASE4_SCENES[0]);
-    drawReelFrame(0);
+    loadClip(0, false);
   }
 
   async function init() {

@@ -1758,10 +1758,49 @@ p {
   background: #061220;
 }
 
-.reel-canvas {
+.reel-video {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  background: #061220;
+}
+
+.reel-big-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(186, 230, 253, 0.78);
+  background: rgba(6, 18, 32, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 1.55rem;
+  line-height: 1;
+  padding-left: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(56, 189, 248, 0.35);
+  transition: transform 0.18s ease, opacity 0.2s ease, background 0.18s ease;
+}
+
+.reel-big-play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(56, 189, 248, 0.34);
+}
+
+.reel-big-play.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reel-subtitles.is-hidden {
+  display: none;
 }
 
 .reel-hud-top {
@@ -1820,8 +1859,8 @@ p {
 
 .reel-timeline {
   display: grid;
-  grid-template-columns: 9fr 11fr 11fr 9fr;
-  gap: 5px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .reel-seg-btn {
@@ -1868,7 +1907,7 @@ p {
 
 .storyboard-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 10px;
 }
 
