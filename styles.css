@@ -1873,7 +1873,7 @@ p {
 
 .reel-timeline {
   display: grid;
-  grid-template-columns: 14.5fr 14.5fr 16fr;
+  grid-template-columns: 12fr 12fr 11.2fr;
   gap: 6px;
 }
 
