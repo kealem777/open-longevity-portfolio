@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <canvas id="bio-bg-canvas" aria-hidden="true"></canvas>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
@@ -23,6 +25,7 @@
         <a href="#case-03">Презентация</a>
         <a href="#case-04">Видео</a>
         <a href="#methodology">Методология</a>
+        <button type="button" id="toggle-bg-anim" class="bg-toggle-btn" aria-pressed="true">🧬 Фон: ВКЛ</button>
       </nav>
     </div>
   </header>
@@ -74,13 +77,13 @@
             <p>Сенесцентные клетки и SASP: чистый AI-арт + векторная вёрстка с переключением слоёв и фактчекингом.</p>
           </a>
 
-          <a href="#case-03" class="roadmap-card">
+          <a href="#case-03" class="roadmap-card roadmap-card-active">
             <div class="roadmap-top">
               <span class="roadmap-num">03</span>
-              <span class="status-badge status-next">Следующий этап</span>
+              <span class="status-badge status-ready">Готово · Питч-дек</span>
             </div>
             <h2>Исследование → Презентация</h2>
-            <p>Сжатие плотной научной публикации в 8–10 слайдовый питч-дек с интерактивным просмотром и PDF.</p>
+            <p>9-слайдовый питч-дек по 20 годам программы NIA ITP: половой диморфизм, заметки спикера и PDF.</p>
           </a>
 
           <a href="#case-04" class="roadmap-card">
@@ -664,31 +667,141 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
       </div>
     </section>
 
+    <!-- CASE 03 -->
+    <section id="case-03" class="case-section case-section-bordered">
+      <div class="container">
+        <div class="case-header">
+          <div class="case-title-wrap">
+            <div class="case-kicker">
+              <span class="pill pill-emerald">Кейс 03 · Презентация / Питч-дек</span>
+              <span class="pill pill-violet">9 слайдов · Экспорт PDF</span>
+            </div>
+            <h2>Половой диморфизм в фармакологии долголетия: питч-дек по 20 годам NIA ITP</h2>
+            <p class="case-subtitle">
+              Как сжать 5 рецензируемых публикаций золотого стандарта <strong>NIA Interventions Testing Program</strong> в чёткую 9-слайдовую презентацию для инвесторов и широкой аудитории — с парным графиком по полу, заметками спикера и печатью в PDF.
+            </p>
+          </div>
+          <aside class="meta-card" aria-label="Источники Кейса 03">
+            <div class="meta-row">
+              <span class="meta-key">Программа</span>
+              <span class="meta-val mono">NIA ITP (UM-HET3, 3 центра)</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Журналы</span>
+              <span class="meta-val mono">Aging Cell · JCI Insight · GeroScience</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Формат</span>
+              <span class="meta-val mono">9 слайдов (16:9) + PDF</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Управление</span>
+              <span class="meta-val mono">Клики / клавиши ← и →</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- INTERACTIVE DECK SHELL -->
+        <section class="panel deck-shell" aria-labelledby="deck-heading">
+          <h3 id="deck-heading" class="visually-hidden" style="position:absolute;left:-9999px">Интерактивный питч-дек NIA ITP</h3>
+          <div class="deck-toolbar">
+            <div class="deck-nav-group">
+              <button type="button" class="btn-secondary" id="deck-prev">← Назад</button>
+              <span class="deck-counter mono" id="deck-counter">01 / 09</span>
+              <button type="button" class="btn-secondary" id="deck-next">Вперёд →</button>
+            </div>
+            <div class="deck-actions-group">
+              <button type="button" class="btn-secondary is-active" id="deck-notes-toggle" aria-expanded="true">Заметки спикера</button>
+              <button type="button" class="btn-secondary" id="deck-fullscreen">На весь экран</button>
+              <button type="button" class="btn-accent" id="deck-print-pdf">Сохранить PDF</button>
+            </div>
+          </div>
+
+          <div class="deck-progress" aria-hidden="true">
+            <div class="deck-progress-fill" id="deck-progress-fill"></div>
+          </div>
+
+          <div class="deck-viewport" id="deck-viewport" aria-live="polite"></div>
+
+          <div class="deck-thumbs" id="deck-thumbs" role="tablist" aria-label="Миниатюры слайдов 1–9"></div>
+
+          <div class="deck-notes" id="deck-notes">
+            <strong>Заметки спикера и фактчекинг</strong>
+            <p id="deck-notes-text"></p>
+          </div>
+
+          <div class="deck-print-all" id="deck-print-all" aria-hidden="true"></div>
+        </section>
+
+        <!-- 3 AI TRAPS CAUGHT IN CASE 03 -->
+        <section class="workflow-section" aria-labelledby="case3-errors-title">
+          <h4 id="case3-errors-title" class="errors-heading">3 реальные ошибки ИИ, пойманные при создании Кейса 03</h4>
+          <div class="errors-grid">
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №1 · Галлюцинация цитирования</div>
+              <h5>Выдуманный журнал и DOI</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Черновик библиографии от LLM</span>
+                  <p>Модель автоматически приписала статью Miller et al. (2020) по канаглифлозину журналу <em>Aging Cell</em> по аналогии с предыдущими работами ITP.</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">После сверки DOI</span>
+                  <p>Статья вышла в <strong><em>JCI Insight</em></strong> (<code class="inline-code">doi:10.1172/jci.insight.140019</code>). На каждом слайде указан проверенный журнал, год и точный DOI.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №2 · Искажение эффекта</div>
+              <h5>Скрытие полового диморфизма</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Обобщающий тезис ИИ</span>
+                  <p>«Акарбоза и 17α-эстрадиол продлевают жизнь млекопитающим на ~20%» — скрывает тот факт, что у самок эффект составляет +5% и 0%.</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">Честная визуализация (Слайд 03)</span>
+                  <p>Парные бары <strong>«Самцы vs Самки»</strong> наглядно показывают: 5 из 6 топовых геропротекторов ITP работают строго или преимущественно у самцов.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="error-card">
+              <div class="error-num mono">Ловушка №3 · Методика слайдов</div>
+              <h5>Стена текста вместо питч-дека</h5>
+              <div class="error-compare">
+                <div class="err-bad">
+                  <span class="err-label">Промпт «сделай презентацию»</span>
+                  <p>ИИ набивает каждый слайд 6–8 длинными абзацами (по 150+ слов), которые невозможно прочитать с экрана за 10 секунд.</p>
+                </div>
+                <div class="err-good">
+                  <span class="err-label">Правило курса для выпускников</span>
+                  <p>Жёсткая структура: <strong>1 слайд = 1 тезис + 1 визуальный якорь</strong>, а детали методики и оговорки выносятся в слой «Заметки спикера».</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <!-- UPCOMING FORMATS & COURSE METHODOLOGY -->
     <section class="upcoming-section">
       <div class="container">
         <div class="section-intro">
-          <span class="pill pill-cyan">Полный охват форматов вакансии</span>
-          <h2>Следующие кейсы и структура курса</h2>
+          <span class="pill pill-cyan">Финальный формат портфолио</span>
+          <h2>Следующий кейс и структура курса</h2>
           <p>
-            Первые два формата (интерактивные данные и гибридная научная инфографика) уже работают на этой странице. Далее — презентация по исследованию и короткое видео в стиле Electrobiopunk.
+            Три из четырёх форматов вакансии (интерактивные данные, гибридная инфографика и презентация с экспортом в PDF) уже работают на этой странице. Остался финальный шаг — короткое видео в духе Electrobiopunk.
           </p>
         </div>
 
-        <div class="upcoming-grid upcoming-grid-two">
-          <article id="case-03" class="upcoming-card">
-            <div class="upcoming-top">
-              <span class="mono">Кейс 03 · Презентация</span>
-              <span class="status-badge status-next">Следующий шаг</span>
-            </div>
-            <h3>Разбор научной статьи в питч-дек (8–10 слайдов)</h3>
-            <p>Превращение плотного исследования (например, ITP: рапамицин, акарбоза, 17α-эстрадиол и половой диморфизм) в презентацию для инвесторов и широкой аудитории.</p>
-          </article>
-
+        <div class="upcoming-grid upcoming-grid-single">
           <article id="case-04" class="upcoming-card">
             <div class="upcoming-top">
               <span class="mono">Кейс 04 · Видео (Electrobiopunk)</span>
-              <span class="status-badge status-next">В планах</span>
+              <span class="status-badge status-next">Следующий шаг</span>
             </div>
             <h3>Короткий ролик 30–45 сек: наука для Reels/Shorts</h3>
             <p>От научной статьи к хуку, сценарию, раскадровке в Kling AI, озвучке ElevenLabs, моушн-графике и субтитрам — с проверкой каждого тезиса по первоисточнику.</p>
@@ -734,6 +847,7 @@ NEGATIVE: strictly NO text, NO letters, NO numbers, NO arrows, NO boxes.</pre>
   </footer>
 
   <script src="./data/open-genes-summary.js"></script>
+  <script src="./bg-lab.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

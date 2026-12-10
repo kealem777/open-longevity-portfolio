@@ -2,9 +2,9 @@
   'use strict';
 
   const TIER_COLORS = {
-    causation: '#10B981',
-    association: '#22D3EE',
-    observation: '#64748B',
+    causation: '#00F5A0',
+    association: '#00D9F5',
+    observation: '#7C8EA6',
   };
 
   const TIER_LABELS = {
@@ -231,7 +231,7 @@
     const totalN = isMammalian
       ? state.data.summary.mammalianLifespanExtendCount
       : state.data.summary.totalGenes;
-    const barColor = isMammalian ? '#10B981' : '#22D3EE';
+    const barColor = isMammalian ? '#00F5A0' : '#00D9F5';
 
     callout.innerHTML = isMammalian
       ? `<strong>Фокус на 78 генах продления жизни млекопитающих:</strong> путь <span class="mono">INS/IGF-1</span> занимает <strong>2-е место (15 генов · 19,2%)</strong>, рядом со старением межклеточного взаимодействия (19,2%), стерильным воспалением (12,8%) и нестабильностью ядерной ДНК (11,5%).`
@@ -548,8 +548,381 @@
     });
   }
 
+  // Case 03: NIA ITP 9-Slide Interactive Deck
+  const ITP_PAIRED_DATA = [
+    { name: 'Рапамицин (42 ppm)', male: 23, female: 26 },
+    { name: 'Акарбоза (1000 ppm)', male: 22, female: 5 },
+    { name: '17α-эстрадиол (14.4 ppm)', male: 19, female: 0 },
+    { name: 'Канаглифлозин (180 ppm)', male: 14, female: 0 },
+    { name: 'Астаксантин (4000 ppm)', male: 12, female: 0 },
+    { name: 'Меклизин (800 ppm)', male: 8, female: 0 },
+  ];
+
+  function buildItpPairedSvg() {
+    const width = 820;
+    const rowH = 44;
+    const labelW = 245;
+    const barMaxW = 450;
+    const topPad = 34;
+    const height = topPad + ITP_PAIRED_DATA.length * rowH + 10;
+    const maxVal = 30;
+
+    let rows = '';
+    ITP_PAIRED_DATA.forEach((d, idx) => {
+      const y = topPad + idx * rowH;
+      const mW = d.male > 0 ? Math.max((d.male / maxVal) * barMaxW, 6) : 3;
+      const fW = d.female > 0 ? Math.max((d.female / maxVal) * barMaxW, 6) : 3;
+      const fLabel = d.female > 0 ? `+${d.female}%` : '0% (н/з)';
+
+      rows += `
+        <text x="6" y="${y + 20}" fill="#E2E8F0" font-size="13" font-family="Inter, sans-serif" font-weight="600">${escapeHtml(d.name)}</text>
+        <rect x="${labelW}" y="${y + 3}" width="${barMaxW}" height="12" rx="4" fill="rgba(148,163,184,0.1)" />
+        <rect x="${labelW}" y="${y + 3}" width="${mW}" height="12" rx="4" fill="#00D9F5" />
+        <text x="${labelW + mW + 8}" y="${y + 13}" fill="#00D9F5" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="700">+${d.male}%</text>
+        <rect x="${labelW}" y="${y + 19}" width="${barMaxW}" height="12" rx="4" fill="rgba(148,163,184,0.1)" />
+        <rect x="${labelW}" y="${y + 19}" width="${fW}" height="12" rx="4" fill="${d.female > 0 ? '#F472B6' : '#64748B'}" />
+        <text x="${labelW + fW + 8}" y="${y + 29}" fill="${d.female > 0 ? '#F472B6' : '#94A3B8'}" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="700">${fLabel}</text>
+      `;
+    });
+
+    return `
+      <svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;max-height:270px;display:block" role="img" aria-label="Сравнение продления жизни в программе NIA ITP: самцы против самок">
+        <circle cx="${labelW + 8}" cy="14" r="5" fill="#00D9F5" />
+        <text x="${labelW + 20}" y="18" fill="#CBD5E1" font-size="12" font-family="Inter, sans-serif">Самцы (медиана)</text>
+        <circle cx="${labelW + 175}" cy="14" r="5" fill="#F472B6" />
+        <text x="${labelW + 187}" y="18" fill="#CBD5E1" font-size="12" font-family="Inter, sans-serif">Самки (медиана; н/з — не значимо)</text>
+        ${rows}
+      </svg>
+    `;
+  }
+
+  const CASE3_SLIDES = [
+    {
+      num: '01',
+      tag: 'Титульный слайд',
+      thumbTitle: 'Половой диморфизм NIA ITP',
+      title: 'Половой диморфизм в фармакологии долголетия',
+      lead: 'Что 20 лет золотого стандарта NIA ITP показали о разнице мужского и женского старения у млекопитающих.',
+      bodyHtml: `
+        <div class="slide-grid-3">
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00F5A0">UM-HET3</div>
+            <div class="slide-stat-label">Генетически гетерогенные мыши вместо инбредных клонов</div>
+          </div>
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00D9F5">3 центра</div>
+            <div class="slide-stat-label">Независимая параллельная проверка (JAX, Michigan, UT Health)</div>
+          </div>
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#F472B6">5 из 6</div>
+            <div class="slide-stat-label">Топовых геропротекторов работают преимущественно или только у самцов</div>
+          </div>
+        </div>
+      `,
+      footer: 'NIA Interventions Testing Program · Питч-дек по 5 рецензируемым публикациям (2014–2024)',
+      notes: 'Задача этого слайда — за 10 секунд задать интригу для инвестора и широкой аудитории: даже в самом строгом тесте долголетия большинство молекул срабатывают только у одного пола. Детали протоколов вынесены на следующие слайды.',
+    },
+    {
+      num: '02',
+      tag: 'Методология',
+      thumbTitle: 'Золотой стандарт ITP',
+      title: 'Почему данным NIA ITP доверяют больше одиночных статей',
+      lead: 'Обычные исследования часто «проваливаются» при повторении из-за одной линии мышей или особенностей вивария.',
+      bodyHtml: `
+        <div class="slide-grid-2">
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00D9F5;font-size:1.35rem">Стандартная статья</div>
+            <ul class="slide-list" style="margin-top:8px">
+              <li>Инбредные мыши (часто C57BL/6 — генетический «клон»)</li>
+              <li>Одна лаборатория и малая выборка</li>
+              <li>Высокий риск случайного положительного эффекта</li>
+            </ul>
+          </div>
+          <div class="slide-stat-box" style="border-color:rgba(0,245,160,0.45)">
+            <div class="slide-stat-val" style="color:#00F5A0;font-size:1.35rem">Дизайн NIA ITP</div>
+            <ul class="slide-list" style="margin-top:8px">
+              <li>4-линейный гибрид <strong>UM-HET3</strong> (генетическое разнообразие)</li>
+              <li>Одновременный тест в 3 штатах США с общим протоколом</li>
+              <li>Единая диета, жёсткая статистика по обоим полам раздельно</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      footer: 'Платформа NIA ITP · Jackson Laboratory · Univ. of Michigan · UT Health San Antonio',
+      notes: 'Для инвестора в биотех критично отделить шум от воспроизводимых сигналов. ITP — это фильтр качества: если молекула прошла все три сайта на UM-HET3, вероятность лабораторного артефакта минимальна.',
+    },
+    {
+      num: '03',
+      tag: 'Главный график',
+      thumbTitle: 'Самцы vs Самки',
+      title: 'Главный инсайт: самцы и самки стареют по-разному',
+      lead: 'Сравнение медианного продления жизни (максимальные дозы из опубликованных когорт NIA ITP).',
+      bodyHtml: `
+        <div class="slide-stat-box" style="padding:14px 18px">
+          ${buildItpPairedSvg()}
+        </div>
+      `,
+      footer: 'Источники: Miller 2014; Harrison 2014; Strong 2016; Miller 2020; Harrison 2024',
+      notes: 'Ключевая проверка фактчекинга: никогда не усреднять эффект по полам! Для 17α-эстрадиола, канаглифлозина, астаксантина и меклизина статистически значимое продление жизни получено у самцов, тогда как у самок прибавка 0%.',
+    },
+    {
+      num: '04',
+      tag: 'Универсальный эталон',
+      thumbTitle: 'Рапамицин (+23% / +26%)',
+      title: 'Рапамицин: единственный «двухполый» лидер программы',
+      lead: 'Ингибитор пути mTOR уверенно работает и у самцов, и у самок — даже при позднем старте терапии.',
+      bodyHtml: `
+        <div class="slide-grid-3">
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00D9F5">+23%</div>
+            <div class="slide-stat-label">Медианная жизнь у самцов (доза 42 ppm)</div>
+          </div>
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#F472B6">+26%</div>
+            <div class="slide-stat-label">Медианная жизнь у самок (доза 42 ppm)</div>
+          </div>
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00F5A0">mTOR</div>
+            <div class="slide-stat-label">Активация аутофагии и снижение темпа клеточного роста</div>
+          </div>
+        </div>
+      `,
+      footer: 'Miller et al., Aging Cell, 2014 · doi:10.1111/acel.12194',
+      notes: 'Важная оговорка для клиники: у рапамицина есть дозозависимые метаболические и иммунные побочные эффекты, поэтому в биотехе активно ищут интермиттирующие режимы и селективные рапалоги.',
+    },
+    {
+      num: '05',
+      tag: 'Метаболический путь',
+      thumbTitle: 'Акарбоза и Канаглифлозин',
+      title: 'Контроль пиков глюкозы даёт до +22% самцам, но почти не помогает самкам',
+      lead: 'Два уже одобренных для людей противодиабетических препарата показали резкий перекос по полу.',
+      bodyHtml: `
+        <div class="slide-grid-2">
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00F5A0">Акарбоза (1000 ppm)</div>
+            <ul class="slide-list" style="margin-top:8px">
+              <li>Блокирует расщепление сложных углеводов в кишечнике</li>
+              <li>Самцы: <strong>+22%</strong> к медианной жизни</li>
+              <li>Самки: всего <strong>+5%</strong> (слабый ответ)</li>
+            </ul>
+          </div>
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00D9F5">Канаглифлозин (180 ppm)</div>
+            <ul class="slide-list" style="margin-top:8px">
+              <li>Ингибитор SGLT2 (выведение избытка глюкозы с мочой)</li>
+              <li>Самцы: <strong>+14%</strong> к медианной жизни</li>
+              <li>Самки: <strong>0%</strong> (эффект не значим)</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      footer: 'Harrison et al., Aging Cell, 2014 (doi:10.1111/acel.12170) · Miller et al., JCI Insight, 2020 (doi:10.1172/jci.insight.140019)',
+      notes: 'Фактчек-деталь: статья по канаглифлозину опубликована в JCI Insight (2020), а не в Aging Cell. Почему самцы сильнее реагируют на сглаживание постпрандиальной глюкозы — одна из самых горячих тем в геронтологии.',
+    },
+    {
+      num: '06',
+      tag: 'Сигнальный парадокс',
+      thumbTitle: '17α-эстрадиол (+19%)',
+      title: '17α-эстрадиол: +19% у самцов без феминизации',
+      lead: 'Негормональный стереоизомер эстрогена улучшает метаболизм самцов, не затрагивая репродуктивную функцию.',
+      bodyHtml: `
+        <div class="slide-grid-3">
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00D9F5">+19%</div>
+            <div class="slide-stat-label">Медианная жизнь у самцов (14.4 ppm)</div>
+          </div>
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#94A3B8">0%</div>
+            <div class="slide-stat-label">Нет значимого продления у самок</div>
+          </div>
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#C084FC">Метаболизм</div>
+            <div class="slide-stat-label">Снижение висцерального жира, воспаления и защита мышц</div>
+          </div>
+        </div>
+      `,
+      footer: 'Strong et al., Aging Cell, 2016 · doi:10.1111/acel.12496',
+      notes: '17α-эстрадиол показывает, что сигнальные пути половых гормонов можно разделять: препарат запускает защитные метаболические каскады у стареющих самцов без классического эстрогенного эффекта.',
+    },
+    {
+      num: '07',
+      tag: 'Новые данные 2024',
+      thumbTitle: 'Астаксантин и Меклизин',
+      title: 'Свежая волна NIA ITP (2024): каротиноид и блокатор рецепторов',
+      lead: 'Два новых попадания подтверждают общий тренд — положительный результат снова ограничен самцами.',
+      bodyHtml: `
+        <div class="slide-grid-2">
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00F5A0">+12% · Астаксантин</div>
+            <p class="slide-stat-label" style="margin-top:8px">Доза 4000 ppm: защита митохондрий и снижение окислительного стресса. Значимый эффект только у самцов (у самок — 0%).</p>
+          </div>
+          <div class="slide-stat-box">
+            <div class="slide-stat-val" style="color:#00D9F5">+8% · Меклизин</div>
+            <p class="slide-stat-label" style="margin-top:8px">Доза 800 ppm (старый антигистаминный препарат / модулятор mTORC1): значимое продление жизни у самцов, 0% у самок.</p>
+          </div>
+        </div>
+      `,
+      footer: 'Harrison et al., GeroScience, 2024 · doi:10.1007/s11357-023-01011-0',
+      notes: 'Меклизин — отличный пример перепрофилирования (drug repurposing): безопасный известный препарат, отобранный по биоинформатическим скринингам, прошёл строгую проверку ITP.',
+    },
+    {
+      num: '08',
+      tag: 'Фактчекинг и отсев',
+      thumbTitle: 'Что НЕ сработало в ITP',
+      title: 'Фильтр от хайпа: что провалилось в тестах NIA ITP',
+      lead: 'Отрицательные результаты ценны не меньше положительных — они экономят годы работы и бюджеты.',
+      bodyHtml: `
+        <div class="slide-grid-2">
+          <div class="slide-stat-box" style="border-color:rgba(255,77,121,0.4)">
+            <div class="slide-stat-val" style="color:#FF4D79;font-size:1.35rem">Не продлили жизнь в ITP</div>
+            <ul class="slide-list" style="margin-top:8px">
+              <li><strong>Ресвератрол</strong> (популярный антиоксидант — 0% на стандартной диете)</li>
+              <li><strong>Метформин</strong> (в монотерапии ITP статистически не продлил жизнь)</li>
+              <li><strong>Куркумин, рыбий жир, экстракт зелёного чая</strong></li>
+            </ul>
+          </div>
+          <div class="slide-stat-box" style="border-color:rgba(251,191,36,0.4)">
+            <div class="slide-stat-val" style="color:#FBBF24;font-size:1.35rem">Урок воспроизводимости</div>
+            <ul class="slide-list" style="margin-top:8px">
+              <li><strong>Аспирин</strong> дал +7% у самцов в раннем блоке, но <strong>не воспроизвёлся</strong> в повторной когорте</li>
+              <li>Популярность в медиа и БАДах ≠ доказанное продление жизни млекопитающих</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      footer: 'Сводные отчёты NIA ITP · Проверка отрицательных когорт',
+      notes: 'Этот слайд сразу вызывает уважение у учёных: мы не продаём «волшебные таблетки», а честно показываем, как строгий дизайн эксперимента отсекает популярные заблуждения.',
+    },
+    {
+      num: '09',
+      tag: 'Выводы для практики',
+      thumbTitle: 'Выводы и трансляция',
+      title: 'Что это значит для R&D, инвесторов и трансляции к человеку',
+      lead: 'Четыре принципа проектирования антивозрастных исследований и коммуникации о них.',
+      bodyHtml: `
+        <ul class="slide-list">
+          <li><strong>1. Разделяйте полы в анализе:</strong> клинический дизайн и доклиника обязаны учитывать половой диморфизм (гормональный фон, метаболизм глюкозы, фармакокинетика).</li>
+          <li><strong>2. Комбинации важнее монотерапии:</strong> в ITP рапамицин + акарбоза показывают синергию, закрывая слабые стороны отдельных путей.</li>
+          <li><strong>3. Мыши UM-HET3 — это старт, а не финиш:</strong> +20% у мышей не означает автоматического переноса дозы и эффекта на человека без клинических испытаний.</li>
+          <li><strong>4. Прозрачность повышает доверие:</strong> честный показ провалов (ресвератрол, аспирин) делает научный питч убедительнее для фондов и экспертов.</li>
+        </ul>
+      `,
+      footer: 'Open Longevity Portfolio · Кейс 03 (Формат: исследование → презентация)',
+      notes: 'Финальный аккорд питч-дека: связывает фундаментальную науку с практическими решениями для стартапов и образовательных программ.',
+    },
+  ];
+
+  function renderSlideHtml(slide) {
+    return `
+      <div class="slide-top">
+        <span class="slide-num-tag">Слайд ${slide.num} / 09 · ${escapeHtml(slide.tag)}</span>
+        <span class="mono" style="font-size:0.76rem;color:#94A3B8">NIA ITP · Проверено по DOI</span>
+      </div>
+      <div>
+        <h4 class="slide-title">${escapeHtml(slide.title)}</h4>
+        <p class="slide-lead">${escapeHtml(slide.lead)}</p>
+      </div>
+      <div class="slide-body">${slide.bodyHtml}</div>
+      <div class="slide-footer">
+        <span>${escapeHtml(slide.footer)}</span>
+        <span class="mono">← / → навигация</span>
+      </div>
+    `;
+  }
+
+  function initCase3Deck() {
+    const viewport = document.getElementById('deck-viewport');
+    const thumbsEl = document.getElementById('deck-thumbs');
+    const counterEl = document.getElementById('deck-counter');
+    const progressEl = document.getElementById('deck-progress-fill');
+    const notesBox = document.getElementById('deck-notes');
+    const notesText = document.getElementById('deck-notes-text');
+    const printAllEl = document.getElementById('deck-print-all');
+    if (!viewport || !thumbsEl) return;
+
+    let currentIdx = 0;
+
+    thumbsEl.innerHTML = CASE3_SLIDES.map(
+      (s, i) => `
+        <button type="button" class="deck-thumb${i === 0 ? ' is-active' : ''}" data-slide-idx="${i}" role="tab" aria-selected="${i === 0}">
+          <span class="deck-thumb-num">${s.num}</span>
+          <span class="deck-thumb-title">${escapeHtml(s.thumbTitle)}</span>
+        </button>
+      `
+    ).join('');
+
+    function goToSlide(idx) {
+      currentIdx = (idx + CASE3_SLIDES.length) % CASE3_SLIDES.length;
+      const slide = CASE3_SLIDES[currentIdx];
+
+      viewport.innerHTML = renderSlideHtml(slide);
+      counterEl.textContent = `${slide.num} / 09`;
+      progressEl.style.width = `${((currentIdx + 1) / CASE3_SLIDES.length) * 100}%`;
+      notesText.textContent = slide.notes;
+
+      thumbsEl.querySelectorAll('.deck-thumb').forEach((btn, i) => {
+        const active = i === currentIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    document.getElementById('deck-prev').addEventListener('click', () => goToSlide(currentIdx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => goToSlide(currentIdx + 1));
+
+    thumbsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.deck-thumb[data-slide-idx]');
+      if (!btn) return;
+      goToSlide(Number(btn.dataset.slideIdx));
+    });
+
+    const notesBtn = document.getElementById('deck-notes-toggle');
+    notesBtn.addEventListener('click', () => {
+      const willShow = notesBox.hidden;
+      notesBox.hidden = !willShow;
+      notesBtn.classList.toggle('is-active', willShow);
+      notesBtn.setAttribute('aria-expanded', String(willShow));
+    });
+
+    const fsBtn = document.getElementById('deck-fullscreen');
+    fsBtn.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await viewport.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (_) {
+        // Ignore fullscreen API refusal in embedded contexts
+      }
+    });
+
+    document.getElementById('deck-print-pdf').addEventListener('click', () => {
+      printAllEl.innerHTML = CASE3_SLIDES.map(
+        (s) => `<div class="print-slide-page">${renderSlideHtml(s)}<div class="deck-notes" style="margin-top:14px"><strong>Заметки спикера</strong><p>${escapeHtml(s.notes)}</p></div></div>`
+      ).join('');
+      document.body.classList.add('printing-deck');
+      window.print();
+    });
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing-deck');
+      printAllEl.innerHTML = '';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowLeft') goToSlide(currentIdx - 1);
+      else if (e.key === 'ArrowRight') goToSlide(currentIdx + 1);
+    });
+
+    goToSlide(0);
+  }
+
   async function init() {
     bindCase2Events();
+    initCase3Deck();
     try {
       state.data = await loadData();
       renderMetaAndKpis(state.data);
